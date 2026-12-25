@@ -649,7 +649,7 @@ export const reviewsData = [
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
     headline: "It completely transformed my dry patches.",
-    body: "I've been using this for 3 weeks and the change in my skin texture is remarkable. It leaves a natural, dewy glow without feeling greasy at all. Highly recommend!",
+    body: "I've been using this for 3 weeks and the change in my skin texture is remarkable. It leaves a natural, dewy glow without feeling greasy at all. ",
     product: {
       name: "Beauty Touch",
       variant: "Hydrating Serum",
