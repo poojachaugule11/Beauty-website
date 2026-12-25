@@ -493,7 +493,7 @@ function renderSiteFooter() {
       <div class="ft-gallery">
         ${d.photos.map((p) => `
           <a href="#" class="ft-photo" aria-label="Instagram">
-            <img src="/assets/img/${p}" alt="${d.brand} product">
+            <img src="assets/img/${p}" alt="${d.brand} product">
             <i class="fa-brands fa-instagram"></i>
           </a>`).join("")}
       </div>

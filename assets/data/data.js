@@ -560,7 +560,7 @@ export const editorialBanners = [
     title: "Skin Brightening Creams",
     ctaLabel: "SHOP NOW",
     href: "#products",
-    image: "/assets/img/skin-brightening.jpg",
+    image: "assets/img/skin-brightening.jpg",
     theme: "green"
   },
   {
@@ -568,7 +568,7 @@ export const editorialBanners = [
     title: "Face Moisturizer Creams",
     ctaLabel: "SHOP NOW",
     href: "#products",
-    image: "/assets/img/face-moisturizer.jpg",
+    image: "assets/img/face-moisturizer.jpg",
     theme: "dark"
   },
   {
@@ -576,7 +576,7 @@ export const editorialBanners = [
     title: "Under Eye Creams",
     ctaLabel: "SHOP NOW",
     href: "#products",
-    image: "/assets/img/under-eye.jpg",
+    image: "assets/img/under-eye.jpg",
     theme: "green"
   },
   {
@@ -584,7 +584,7 @@ export const editorialBanners = [
     title: "Anti-Aging Creams",
     ctaLabel: "SHOP NOW",
     href: "#products",
-    image: "/assets/img/anti-aging.jpg",
+    image: "assets/img/anti-aging.jpg",
     theme: "green"
   }
 ];
