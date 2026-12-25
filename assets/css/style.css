@@ -503,7 +503,7 @@ blockquote {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  gap: 1.9rem;
 }
 
 .card {
@@ -692,7 +692,7 @@ blockquote {
   font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   font-weight: 600;
   color: #1b1a1a;
-  margin: 0;
+  margin: 0 auto 4rem;
   line-height: 1.2;
 }
 
@@ -1246,12 +1246,12 @@ blockquote {
 
 /* ===== EDITORIAL 2x2 BANNERS ===== */
 /* ===== EDITORIAL FULL WIDTH ===== */
-#editorial { max-width: none; width: 100%; padding-inline: 1.25rem; }
+#editorial { max-width: 1400px; width: 100%; margin-inline: auto; padding-inline: 1.25rem; }
 .editorial-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
 .editorial-card {
   /* position: relative; */
   grid-column: span 2;
-  min-height: 440px;
+  min-height: 45vh;
   display: flex;
   align-items: flex-end;
   padding: 2rem;
@@ -1545,3 +1545,31 @@ main {
 .ft-small {
   margin-top: 0;
 }
+
+
+
+/* ===== PRODUCT CARDS ===== */
+/* ===== PRODUCT CARDS ===== */
+.pc-heading { margin: 0 0 .5rem; }
+.pc-subtitle { max-width: 600px; margin: 0 auto 2rem; padding: 0 1rem; color: var(--muted-text); }
+.pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 0 1rem; }
+.pc-card { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.pc-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.pc-link { flex: 1; padding: 1.25rem; font-size: 1rem; text-align: center; }
+.pc-tags { display: flex; gap: .75rem; min-height: 1.5rem; font-size: .8rem; font-weight: 600; }
+.pc-best-sellers { color: #3f8a4d; }
+.pc-new-arrivals { color: var(--primary-color); }
+.pc-luxury { color: #a0526d; }
+.pc-card img { width: 100%; aspect-ratio: 1; object-fit: cover; margin: .5rem 0 1rem; }
+.pc-card h3 { font-size: 1rem; font-weight: 500; }
+.pc-price { font-size: 1.1rem; font-weight: 700; }
+.pc-count { font-size: .85rem; color: var(--muted-text); margin-top: .5rem; }
+
+.pc-actions { display: flex; visibility: hidden; }
+.pc-card:hover .pc-actions, .pc-card:focus-within .pc-actions { visibility: visible; }
+.pc-actions button { border: 0; cursor: pointer; padding: .8rem; }
+.pc-heart { width: 30%; background: #fff; color: #c2255c; font-size: 1.5rem; border-top: 1px solid #eee !important; }
+.pc-cart { flex: 1; background: #739a58; color: #fff; font-weight: 600; }
+
+@media (hover: none) { .pc-actions { visibility: visible; } }
+@media (max-width: 800px) { .pc-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; } }

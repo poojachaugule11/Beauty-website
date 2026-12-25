@@ -279,37 +279,61 @@ function renderRemainingSections() {
 //   `;
 // }
 
-  const prodEl = document.getElementById("products");
+    const prodEl = document.getElementById("products");
   if (prodEl && Array.isArray(products)) {
+    const badges = { "best-sellers": "Bestseller", "new-arrivals": "New", luxury: "Luxury" };
+
+    const load = (key) => {
+      try { return JSON.parse(localStorage.getItem(key)) || []; }
+      catch { return []; }
+    };
+    const wishlist = load("gt-wishlist");
+    const cart = load("gt-cart");
+
     prodEl.innerHTML = `
-      <h2>Products</h2>
-      <div class="grid">
-        ${products
-          .map(
-            (p) => `
-          <article class="card">
-            <img src="${p.image}" alt="${p.title}" loading="lazy">
-            <h3>${p.title}</h3>
-            <p>${p.description}</p>
-            <p><strong>Skin Types:</strong> ${p.details.skinTypes.join(", ")}</p>
-            <p><strong>Key Ingredients:</strong> ${p.details.keyIngredients.join(", ")}</p>
-            <p><strong>How to Use:</strong> ${p.details.howToUse}</p>
-            <div class="sizes">
-              ${p.sizes
-                .map(
-                  (sz) =>
-                    `<span class="size-pill">${sz.label} — ${sz.price}${sz.inStock ? "" : " (Out of stock)"}</span>`
-                )
-                .join("")}
+      <h2 class="pc-heading">All Products</h2>
+      <p class="pc-subtitle">Gentle, barrier-first skincare and everyday makeup for your daily routine.</p>
+      <div class="pc-grid">
+        ${products.map((p) => `
+          <div class="pc-card">
+            <a class="pc-link" href="product.html?id=${p.id}">
+              <div class="pc-tags">
+                ${p.tags.filter((t) => badges[t]).slice(0, 2)
+                  .map((t) => `<span class="pc-${t}">${badges[t]}</span>`).join("")}
+              </div>
+              <img src="${p.image}" alt="${p.title}" loading="lazy">
+              <h3>${p.title}</h3>
+              <p class="pc-price">${p.sizes[0].price}</p>
+              <p class="pc-count">${p.sizes.length} sizes</p>
+            </a>
+            <div class="pc-actions">
+              <button type="button" class="pc-heart" data-id="${p.id}" aria-label="Save ${p.title}" aria-pressed="${wishlist.includes(p.id)}">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
+              <button type="button" class="pc-cart" data-id="${p.id}">${cart.includes(p.id) ? "Added ✓" : "Add to cart"}</button>
             </div>
-          </article>
-        `
-          )
-          .join("")}
+          </div>
+        `).join("")}
       </div>
     `;
-  }
 
+    prodEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pc-heart, .pc-cart");
+      if (!btn) return;
+      const id = btn.dataset.id;
+
+      if (btn.classList.contains("pc-heart")) {
+        const i = wishlist.indexOf(id);
+        if (i === -1) wishlist.push(id);
+        else wishlist.splice(i, 1);
+        btn.textContent = i === -1 ? "♥" : "♡";
+        btn.setAttribute("aria-pressed", i === -1);
+        localStorage.setItem("gt-wishlist", JSON.stringify(wishlist));
+      } else {
+        if (!cart.includes(id)) cart.push(id);
+        btn.textContent = "Added ✓";
+        localStorage.setItem("gt-cart", JSON.stringify(cart));
+      }
+    });
+  }
  
 
 
