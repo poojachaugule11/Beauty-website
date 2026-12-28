@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout • GloryTone</title>
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/checkout.css" />
+</head>
+<style>
+
+
+  .gt-co-page {
+  min-height: 100vh;
+  background: #f6f1ea;
+  color: #1c181d;
+  padding-bottom: 80px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gt-co-header {
+  background: #fbf8f4;
+  border-bottom: 1px solid #e4dcd0;
+  padding: 18px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.gt-co-header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gt-co-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #1c181d;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.gt-co-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gt-co-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #4f4852;
+  background: #f1ebe2;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.gt-co-bag-link {
+  color: #1c181d;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.gt-co-bag-link:hover {
+  text-decoration: underline;
+}
+
+.gt-co-grid {
+  max-width: 1140px;
+  margin: 34px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.14fr 0.86fr;
+  gap: 54px;
+  align-items: start;
+}
+
+.gt-co-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.gt-co-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.gt-co-sec-title {
+  margin: 26px 0 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: #1c181d;
+  text-align: left;
+}
+
+.gt-co-sec-head .gt-co-sec-title {
+  margin: 0;
+}
+
+.gt-co-signin {
+  font-size: 0.82rem;
+  color: #2b252d;
+  text-decoration: underline;
+}
+
+.gt-co-input,
+.gt-co-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #cfc6ba;
+  background: #fbf8f4;
+  font-size: 0.88rem;
+  color: #1c181d;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gt-co-input::placeholder {
+  color: #7c757f;
+}
+
+.gt-co-input:focus,
+.gt-co-select:focus {
+  border-color: #1c181d;
+  background: #ffffff;
+}
+
+.gt-co-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gt-co-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.gt-co-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #3a343d;
+  margin: 2px 0 10px;
+  cursor: pointer;
+}
+
+.gt-co-check input {
+  accent-color: #1c181d;
+}
+
+.gt-co-shipping-box {
+  padding: 13px 15px;
+  border-radius: 6px;
+  border: 1px solid #ddd4c7;
+  background: #efe8dd;
+  font-size: 0.84rem;
+  color: #4b444e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gt-co-pay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.gt-co-pay-sub {
+  margin: 4px 0 12px;
+  font-size: 0.8rem;
+  color: #6b646e;
+}
+
+.gt-co-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gt-co-method-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  border: 1px solid #cfc6ba;
+  background: #fbf8f4;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #1c181d;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gt-co-method-card.is-selected {
+  border-color: #1c181d;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.gt-co-method-card input {
+  accent-color: #1c181d;
+  margin: 0;
+}
+
+.gt-co-upi-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gt-co-upi-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cfc6ba;
+  background: #fbf8f4;
+  color: #2b252d;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gt-co-upi-chip.is-active,
+.gt-co-upi-chip:hover {
+  border-color: #1c181d;
+  background: #ffffff;
+}
+
+.gt-co-cod-note {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid #dcd3c6;
+  background: #fbf8f4;
+  font-size: 0.82rem;
+  color: #3a343d;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.gt-co-test-box {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #efe7da;
+  border: 1px solid #dfd3c0;
+  font-size: 0.78rem;
+  color: #2c2620;
+  margin-bottom: 12px;
+  line-height: 1.48;
+}
+
+.gt-co-test-box ul {
+  margin: 6px 0 6px 18px;
+  padding: 0;
+}
+
+.gt-co-pay-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #1c181d;
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.gt-co-pay-btn:hover:not(:disabled) {
+  background: #332c35;
+}
+
+.gt-co-pay-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.gt-co-right {
+  background: #efe8dd;
+  border: 1px solid #e1d8ca;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.gt-co-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dcd2c4;
+}
+
+.gt-co-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.gt-co-thumb-box {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.gt-co-thumb-box img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #d6ccbd;
+  background: #ffffff;
+}
+
+.gt-co-qty-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #59525c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gt-co-item-name {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1c181d;
+}
+
+.gt-co-item-var {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: #67606a;
+}
+
+.gt-co-item-price {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1c181d;
+}
+
+.gt-co-calc {
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #3a343d;
+}
+
+.gt-co-calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gt-co-calc-muted {
+  color: #6f6872;
+  font-size: 0.8rem;
+}
+
+.gt-co-total-row {
+  padding-top: 16px;
+  border-top: 1px solid #dcd2c4;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.gt-co-total-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1c181d;
+}
+
+.gt-co-total-val {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #1c181d;
+}
+
+.gt-co-total-val small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #67606a;
+  margin-right: 5px;
+}
+
+.gt-co-alert {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.gt-co-alert--error {
+  background: #fdf2f4;
+  border: 1px solid #f0c2cc;
+  color: #8a1c34;
+}
+
+.gt-co-alert--warn {
+  background: #fff7eb;
+  border: 1px solid #f0d29c;
+  color: #7a4b00;
+}
+
+.gt-co-receipt {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #c9dec9;
+  color: #1c181d;
+}
+
+.gt-co-receipt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gt-co-receipt-badge {
+  background: #e7f5ea;
+  color: #1b5e2b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gt-co-receipt-meta {
+  font-size: 0.82rem;
+  color: #4f4852;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.gt-co-continue-btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #1c181d;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .gt-co-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gt-co-two,
+  .gt-co-three,
+  .gt-co-methods {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* upi */
+.gt-co-upi-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e4dcd0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gt-co-upi-icon-wrap--phonepe {
+  background: #5f259f;
+  border-color: #5f259f;
+}
+
+.gt-co-upi-icon-wrap--paytm {
+  background: #ffffff;
+  border-color: #d6e4f0;
+}
+
+.gt-co-upi-icon-wrap--bhim {
+  background: #ffffff;
+  border-color: #dfe6df;
+}
+@media (max-width: 640px) {
+  .gt-co-upi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.gt-co-upi-request-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #d5cbbd;
+  margin-bottom: 10px;
+}
+
+.gt-co-upi-request-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  color: #1c181d;
+  margin-bottom: 4px;
+}
+
+.gt-co-upi-request-sub {
+  font-size: 0.78rem;
+  color: #5d5661;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.gt-co-upi-open-link {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1c181d;
+  text-decoration: underline;
+}
+</style>
+
+<body>
+  <main id="gt-checkout-root" class="gt-co-page"></main>
+  <script type="module" src="./assets/js/checkout.js"></script>
+</body>
+
+</html>

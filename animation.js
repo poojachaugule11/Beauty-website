@@ -43,17 +43,27 @@ window.addEventListener("load", () => {
 
   reveal("#promo .promo-content > *", { scale: 0.6 }, { ease: "back.out(1.7)" });
 
-  // gol: ek ek karun pop
-  reveal(".usp-header > *", { y: 40 });
-  reveal("#usps .card", { scale: 0, rotation: -25 }, { ease: "back.out(1.8)", stagger: 0.15 });
+  // gol: pahilya commit madhla original code
+  const usps = document.querySelector("#usps");
+  if (usps) {
+    const uspWatcher = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      uspWatcher.disconnect();
+      gsap.from(usps.querySelectorAll(".usp-header > *, .card"), {
+        y: 50, opacity: 0, duration: 1.4, stagger: 0.2, ease: "power2.out", clearProps: "all"
+      });
+    }, { threshold: 0.1 });
+    uspWatcher.observe(usps);
+  }
 
   reveal("#collections h2, #collections .card, #collections article", { y: 70 });
   reveal("#editorial .editorial-card", { scale: 0.85, y: 60 });
 
   // products: 3D flip
   reveal("#products .pc-heading, #products .pc-subtitle", { y: 30 });
-  reveal("#products .pc-card", { y: 80, rotationY: -90, scale: 0.85, transformPerspective: 900 },
-    { duration: 1.7, stagger: 0.2, ease: "back.out(1.4)" });
+ 
+     reveal("#products .pc-card", { y: 120 },
+    { duration: 1.3, stagger: 0.2, ease: "power3.out" });
 
   reveal("#testimonials .reviews-header > *", { y: 30 });
   reveal("#testimonials .review-card", { y: 60, rotation: 4 });

@@ -701,3 +701,41 @@ export const reviewsData = [
 
 
 
+
+
+// ckeckout
+export const checkoutPageData = {
+  brand: "GloryTone",
+  homeHref: "index.html",
+  cartKey: "gt-cart-items",
+  ordersKey: "gt-orders",
+  currencySymbol: "₹",
+  currencyCode: "INR",
+  taxRate: 0.18,
+  countries: ["India"],
+  states: ["Maharashtra", "Karnataka", "Gujarat", "Delhi", "Telangana"],
+  defaultItems: [
+    {
+      id: "face-cream",
+      name: "Face Cream - Skin Serum",
+      variant: "50 g • Vitamin C & E",
+      price: 449,
+      image: "assets/img/face-cream.jpg",
+      qty: 1,
+    },
+    {
+      id: "green-apple-face-wash",
+      name: "Green Apple Face Wash",
+      variant: "100 ml • Vitamin C & A",
+      price: 279,
+      image: "assets/img/green-apple-face-wash.jpg",
+      qty: 1,
+    },
+  ],
+  testingHints: [
+    "1 to simulate an approved transaction",
+    "2 to simulate a declined transaction",
+    "3 to simulate a gateway failure",
+  ],
+  submitLabel: "Pay now",
+};

@@ -279,10 +279,9 @@ function renderRemainingSections() {
 //   `;
 // }
 
-    const prodEl = document.getElementById("products");
+  const prodEl = document.getElementById("products");
   if (prodEl && Array.isArray(products)) {
     const badges = { "best-sellers": "Bestseller", "new-arrivals": "New", luxury: "Luxury" };
-
     const load = (key) => {
       try { return JSON.parse(localStorage.getItem(key)) || []; }
       catch { return []; }
@@ -290,37 +289,49 @@ function renderRemainingSections() {
     const wishlist = load("gt-wishlist");
     const cart = load("gt-cart");
 
+    // dusri photo asel (image2) tar ti, nahitar product chi mahiti
+    const back = (p) => p.image2
+      ? `<img class="pk-back" src="${p.image2}" alt="">`
+      : `<span class="pk-back pk-info">
+           <strong>Key ingredients</strong>${p.details.keyIngredients.join("<br>")}
+           <strong>Good for</strong>${p.details.skinTypes.join(", ")}
+         </span>`;
+
     prodEl.innerHTML = `
       <h2 class="pc-heading">All Products</h2>
       <p class="pc-subtitle">Gentle, barrier-first skincare and everyday makeup for your daily routine.</p>
       <div class="pc-grid">
-        ${products.map((p) => `
-          <div class="pc-card">
-            <a class="pc-link" href="product.html?id=${p.id}">
-              <div class="pc-tags">
-                ${p.tags.filter((t) => badges[t]).slice(0, 2)
-                  .map((t) => `<span class="pc-${t}">${badges[t]}</span>`).join("")}
-              </div>
-              <img src="${p.image}" alt="${p.title}" loading="lazy">
-              <h3>${p.title}</h3>
-              <p class="pc-price">${p.sizes[0].price}</p>
-              <p class="pc-count">${p.sizes.length} sizes</p>
-            </a>
-            <div class="pc-actions">
-              <button type="button" class="pc-heart" data-id="${p.id}" aria-label="Save ${p.title}" aria-pressed="${wishlist.includes(p.id)}">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
-              <button type="button" class="pc-cart" data-id="${p.id}">${cart.includes(p.id) ? "Added ✓" : "Add to cart"}</button>
+        ${products.map((p) => {
+          const tag = p.tags.find((t) => badges[t]);
+          const saved = wishlist.includes(p.id);
+          return `
+          <article class="pc-card">
+            <span class="pk-tag pk-${tag || "none"}">${badges[tag] || ""}</span>
+            <div class="pk-top">
+              <button type="button" class="pk-media" aria-label="More about ${p.title}">
+                <img class="pk-front" src="${p.image}" alt="${p.title}" loading="lazy">
+                ${back(p)}
+              </button>
+              <button type="button" class="pk-heart" data-id="${p.id}" aria-label="Save ${p.title}" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>
             </div>
-          </div>
-        `).join("")}
+            <p class="pk-finish">${p.details.finish}</p>
+            <h3><a href="product.html?id=${p.id}">${p.title}</a></h3>
+            <p class="pk-price">${p.sizes[0].price} <small>${p.sizes.length} sizes</small></p>
+            <button type="button" class="pk-cart" data-id="${p.id}">${cart.includes(p.id) ? "Added ✓" : "Add to cart"}</button>
+          </article>`;
+        }).join("")}
       </div>
     `;
 
     prodEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".pc-heart, .pc-cart");
+      const media = e.target.closest(".pk-media");
+      if (media) { media.classList.toggle("is-flipped"); return; }
+
+      const btn = e.target.closest(".pk-heart, .pk-cart");
       if (!btn) return;
       const id = btn.dataset.id;
 
-      if (btn.classList.contains("pc-heart")) {
+      if (btn.classList.contains("pk-heart")) {
         const i = wishlist.indexOf(id);
         if (i === -1) wishlist.push(id);
         else wishlist.splice(i, 1);
@@ -334,8 +345,6 @@ function renderRemainingSections() {
       }
     });
   }
- 
-
 
   const footerEl = document.getElementById("site-footer");
   if (footerEl && topbarData?.contactDetails) {
@@ -345,6 +354,57 @@ function renderRemainingSections() {
         <p>${topbarData.contactDetails.email} • ${topbarData.contactDetails.phone} • ${topbarData.contactDetails.supportHours}</p>
       </div>
     `;
+  }
+}
+
+// profile icon sign up
+const GT_PROFILE_ICON_SVG = `
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="8" r="3.8" stroke="currentColor" stroke-width="2.3"/>
+    <path d="M4.8 19.8c0-3.3 3.2-5.5 7.2-5.5s7.2 2.2 7.2 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+  </svg>
+`;
+
+const GT_CART_ICON_SVG = `
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M8 8.5V6.6a4 4 0 0 1 8 0v1.9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M4.8 9h14.4l-1 10.2a2.2 2.2 0 0 1-2.2 2H8a2.2 2.2 0 0 1-2.2-2L4.8 9z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+  </svg>
+`;
+
+function ensureCartButtonBesideProfile(profileBtn) {
+  let cartBtn = document.querySelector("#cartBtn, .cart-btn, .add-to-cart-icon");
+  const container = profileBtn.closest(".nav-profile, .nav-actions") || profileBtn.parentElement;
+
+  if (!cartBtn && container) {
+    cartBtn = document.createElement("button");
+    cartBtn.type = "button";
+    cartBtn.id = "cartBtn";
+    container.appendChild(cartBtn);
+  } else if (cartBtn && container && cartBtn.parentElement !== container) {
+    container.appendChild(cartBtn);
+  }
+
+  if (cartBtn) {
+    const countText = (cartBtn.dataset.count || cartBtn.textContent || "").trim();
+    const numericCount = /^\d+$/.test(countText) && countText !== "0" ? countText : "";
+    cartBtn.classList.add("gt-cart-btn");
+    cartBtn.setAttribute("aria-label", "Cart");
+    cartBtn.innerHTML = `
+      ${GT_CART_ICON_SVG}
+      ${numericCount ? `<span class="gt-cart-count">${numericCount}</span>` : ""}
+    `;
+  }
+
+  // Remove stray "Login Sign Up" text/link beside profile button if present
+  if (container) {
+    container.querySelectorAll("a, span, button").forEach((el) => {
+      if (el === profileBtn || el === cartBtn || el.contains(profileBtn) || el.contains(cartBtn)) return;
+      const txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (txt === "login sign up" || txt === "login" || txt === "sign up" || txt === "sign in") {
+        el.remove();
+      }
+    });
   }
 }
 
@@ -362,34 +422,57 @@ function setupAuthModal() {
   const switchToSignupBtn = document.getElementById("switchToSignupBtn");
   const authMessage = document.getElementById("authMessage");
 
-  if (!profileBtn || !authModal || !signupForm || !loginForm) return;
+  if (!profileBtn) return;
+
+  ensureCartButtonBesideProfile(profileBtn);
+
+function renderProfileButton() {
+    const savedUser = JSON.parse(localStorage.getItem("glorytoneUser") || "null");
+    const savedName = (localStorage.getItem("gt-user-name") || savedUser?.name || "").trim();
+    const savedPhone = (localStorage.getItem("gt-user-phone") || "").trim();
+
+    const isLoggedIn = Boolean(savedName || savedPhone || savedUser?.email);
+
+    profileBtn.classList.toggle("is-logged-in", isLoggedIn);
+    profileBtn.setAttribute("aria-label", isLoggedIn ? "Account" : "Profile");
+    profileBtn.innerHTML = GT_PROFILE_ICON_SVG;
+  }
+  renderProfileButton();
 
   function showSignupView() {
+    if (!authTitle || !authSubtitle || !signupForm || !loginForm) return;
     authTitle.textContent = "Create Your Account";
     authSubtitle.textContent = "Sign up to save your favorite shades and routines.";
     signupForm.classList.remove("hidden");
     loginForm.classList.add("hidden");
-    authMessage.textContent = "";
+    if (authMessage) authMessage.textContent = "";
   }
 
   function showLoginView() {
+    if (!authTitle || !authSubtitle || !signupForm || !loginForm) return;
     authTitle.textContent = "Welcome Back";
     authSubtitle.textContent = "Login to access your GloryTone account.";
     loginForm.classList.remove("hidden");
     signupForm.classList.add("hidden");
-    authMessage.textContent = "";
+    if (authMessage) authMessage.textContent = "";
   }
 
   function openModal() {
+    if (typeof window.openGloryToneLogin === "function") {
+      window.openGloryToneLogin();
+      return;
+    }
+    if (!authModal) return;
     showSignupView();
     authModal.classList.add("open");
     authModal.setAttribute("aria-hidden", "false");
   }
 
   function closeModal() {
+    if (!authModal) return;
     authModal.classList.remove("open");
     authModal.setAttribute("aria-hidden", "true");
-    authMessage.textContent = "";
+    if (authMessage) authMessage.textContent = "";
   }
 
   profileBtn.addEventListener("click", (e) => {
@@ -403,29 +486,41 @@ function setupAuthModal() {
   authBackdrop?.addEventListener("click", closeModal);
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && authModal.classList.contains("open")) {
+    if (e.key === "Escape" && authModal?.classList.contains("open")) {
       closeModal();
     }
   });
 
-  signupForm.addEventListener("submit", (e) => {
+  signupForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("signupName").value.trim();
     const email = document.getElementById("signupEmail").value.trim();
     localStorage.setItem("glorytoneUser", JSON.stringify({ name, email }));
-    authMessage.textContent = `Account created for ${name}! You can also click Login below anytime.`;
+    localStorage.setItem("gt-user-name", name);
+    renderProfileButton();
+    if (authMessage) {
+      authMessage.textContent = `Account created for ${name}! You can also click Login below anytime.`;
+    }
     signupForm.reset();
   });
 
-  loginForm.addEventListener("submit", (e) => {
+  loginForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = document.getElementById("loginEmail").value.trim();
     const saved = JSON.parse(localStorage.getItem("glorytoneUser") || "null");
-    authMessage.textContent = saved && saved.email === email
-      ? `Welcome back, ${saved.name}!`
-      : `Logged in as ${email}.`;
+    if (saved?.name) localStorage.setItem("gt-user-name", saved.name);
+    renderProfileButton();
+    if (authMessage) {
+      authMessage.textContent =
+        saved && saved.email === email
+          ? `Welcome back, ${saved.name}!`
+          : `Logged in as ${email}.`;
+    }
     loginForm.reset();
   });
+
+  window.refreshGloryToneProfileBtn = renderProfileButton;
+  window.refreshGloryToneCartBtn = () => ensureCartButtonBesideProfile(profileBtn);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -671,3 +766,7 @@ if (document.readyState === "loading") {
 } else {
   renderTestimonials();
 }
+
+
+// CHECKOUT
+
