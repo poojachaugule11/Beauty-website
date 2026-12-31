@@ -10,7 +10,7 @@ export const heroData = {
     label: "Explore Categories",
     href: "#categories"
   },
-  image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=80",
+  image: "https://i.pinimg.com/1200x/b1/51/04/b15104371855e81cdc056083ca873ee5.jpg",
   imageAlt: "GloryTone skincare bottles and cosmetics arranged on a warm surface"
 };
 
@@ -596,7 +596,7 @@ export const promoData = {
   text: "Cleanse, treat and moisturize with a routine made for calm, happy skin.",
   buttonText: "Shop Now",
   buttonLink: "#products",
-  image: "images/promo-banner.jpg"
+  image: "assets/img/promo-banner.jpg"
 };
 
 
@@ -612,29 +612,21 @@ export const memberBenefits = [
 // footer
 export const siteFooterData = {
   brand: "GloryTone",
+ instagram: "https://www.instagram.com/glorytoneg/",
   about: "Barrier-first skincare for everyday glow.",
   photos: ["p1.jpg", "p2.jpg", "p3.jpg", "p4.jpg"],
   socials: ["x-twitter", "facebook-f", "instagram", "youtube"],
   columns: [
-    { title: "Assistance", links: ["Contact", "Track Order", "Stores"] },
-    { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
-    {
-      title: "Support",
-      links: [
-        "FAQ",
-        "Shipping & Returns",
-        "Size Guide",
-        "Privacy Policy",
-        "Terms & Conditions"
-      ]
-    }
+   { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
+  { title: "Quick Links", links: ["FAQ", "Blog", "Privacy Policy", "Terms & Conditions"]},
+    
   ],
   contact: {
     address: "Pune, Maharashtra, India",
     email: "your-email@example.com",
     phone: "Your phone number"
   },
-  payments: ["cc-visa", "cc-mastercard", "cc-paypal"]
+  payments: ["visa.png", "mastercard.png", "rupay.png"]
 };
 
 // ratings
@@ -1007,3 +999,18 @@ export const BLOGS_DATA = {
     }
   ]
 };
+
+
+// contact
+export const contactPageData = {
+  banner: "assets/img/About-background.jpg",
+  photo: "assets/img/faq-treatment.jpg",
+  intro: "Questions about your skin type or an order? Send us a message.",
+  address: "Pune, Maharashtra, India",
+  email: "hello@glorytone.in",
+  phone: "+91 98765 43210",
+  map: "https://www.google.com/maps?q=Pune,Maharashtra&output=embed"
+};
+
+
+

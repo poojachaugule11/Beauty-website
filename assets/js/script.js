@@ -569,6 +569,7 @@ function renderSiteFooter() {
 
   const footerLinkMap = {
     "faq": "faq.html",
+    "blog": "#blogs",
     "privacy policy": "privacy-policy.html",
     "terms & conditions": "privacy-policy.html#terms",
     "terms and conditions": "privacy-policy.html#terms"
@@ -583,11 +584,11 @@ function renderSiteFooter() {
 
   el.innerHTML = `
     <div class="ft-wrap">
-      <p class="ft-small">Follow us @</p>
+    <p class="ft-small">Follow us <a href="${d.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/img/instagram.png" alt="Instagram" class="ft-insta"></a></p>
       <h2 class="ft-title">Instagram</h2>
       <div class="ft-gallery">
         ${(d.photos || []).map((p) => `
-          <a href="#" class="ft-photo" aria-label="Instagram">
+         <a href="${d.instagram}" target="_blank" rel="noopener" class="ft-photo" aria-label="Instagram">
             <img src="assets/img/${p}" alt="${d.brand} product">
             <i class="fa-brands fa-instagram"></i>
           </a>`).join("")}
@@ -596,13 +597,13 @@ function renderSiteFooter() {
         <div>
           <h3>${d.brand}</h3>
           <p>${d.about}</p>
-          <div class="ft-icons">${(d.socials || []).map((s) => `<a href="#" aria-label="${s}">${icon(s)}</a>`).join("")}</div>
+         <div class="ft-icons">${(d.socials || []).map((s) => `<a href="${s === "instagram" ? d.instagram : "#"}" aria-label="${s}" ${s === "instagram" ? 'target="_blank" rel="noopener"' : ""}>${icon(s)}</a>`).join("")}</div>
         </div>
         ${(d.columns || []).map((c) => `
           <div>
             <h4>${c.title}</h4>
             ${(c.links || [])
-              .filter((l) => !hiddenInColumns.has(String(l).trim().toLowerCase()))
+             
               .map((l) => `<a href="${getFooterHref(l)}">${l}</a>`)
               .join("")}
           </div>`).join("")}
@@ -613,14 +614,12 @@ function renderSiteFooter() {
           <p><i class="fa-solid fa-phone"></i> ${d.contact?.phone || ""}</p>
         </div>
       </div>
-      <div class="ft-bottom">
-        <div class="ft-left">
-          <span>© ${new Date().getFullYear()} ${d.brand}</span>
-          <a href="${getFooterHref("Privacy Policy")}">Privacy Policy</a>
-          <a href="${getFooterHref("Terms & Conditions")}">Terms &amp; Conditions</a>
-        </div>
-        <div class="ft-icons">${(d.payments || []).map(icon).join("")}</div>
-      </div>
+     <div class="ft-bottom">
+  <div class="ft-left">
+    <span>© ${new Date().getFullYear()} ${d.brand}</span>
+  </div>
+  <div class="ft-pay">${d.payments.map((p) => `<img src="assets/img/${p}" alt="${p.replace(".png", "")}">`).join("")}</div>
+</div>
     </div>`;
 
   if (!window.gsap) return;
@@ -1313,3 +1312,91 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeBlogModal();
   });
 });
+
+
+
+// contact
+import { contactPageData } from "../data/data.js";
+
+function renderContactPage() {
+  const el = document.getElementById("contactPage");
+  if (!el || !contactPageData) return;
+
+  const d = contactPageData;
+  const box = (icon, text) =>
+    `<div><i class="fa-solid ${icon}" aria-hidden="true"></i><p>${text}</p></div>`;
+
+  el.innerHTML = `
+    <div class="gt-page-banner" style="background-image:url('${d.banner}')">
+      <div class="gt-page-banner-inner">
+        <h1>Contact</h1>
+        <p class="gt-breadcrumb">HOME &gt; CONTACT</p>
+      </div>
+    </div>
+    <div class="cp-wrap cp-split">
+      <div>
+        <h2>Let's Talk</h2>
+        <p>${d.intro}</p>
+        <form class="cp-form" id="cpForm">
+          <input name="name" placeholder="Name *" required>
+          <input name="email" type="email" placeholder="Email *" required>
+          <textarea name="comment" rows="4" placeholder="Comment *" required></textarea>
+          <button type="submit">SEND</button>
+        </form>
+      </div>
+      <img src="${d.photo}" alt="Skincare application">
+    </div>
+    <div class="cp-wrap cp-map">
+      <iframe src="${d.map}" loading="lazy" title="Map"></iframe>
+    </div>
+    <div class="cp-wrap cp-info">
+      ${box("fa-house", d.address)}
+      ${box("fa-envelope", d.email)}
+      ${box("fa-phone", d.phone)}
+    </div>`;
+
+  document.getElementById("cpForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `${f.get("comment")}\n\n${f.get("name")} (${f.get("email")})`;
+    location.href = `mailto:${d.email}?subject=Website enquiry&body=${encodeURIComponent(body)}`;
+  });
+}
+
+function initContactPage() {
+  if (!document.getElementById("contactPage")) return;
+  if (typeof renderTopbar === "function") renderTopbar();
+  renderContactPage();
+  if (typeof renderSiteFooter === "function") renderSiteFooter();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initContactPage);
+} else {
+  initContactPage();
+}
+
+// video
+function renderVideoTestimonials(items = []) {
+  const container = document.getElementById("videoTestimonialsGrid");
+  if (!container) return;
+
+  container.innerHTML = items.map((item) => `
+    <div class="gt-video-card">
+      <blockquote
+        class="instagram-media"
+        data-instgrm-captioned
+        data-instgrm-permalink="${item.permalink}"
+        data-instgrm-version="14"
+      >
+        <p>
+          <a href="${item.permalink}" target="_blank" rel="noopener noreferrer">
+            ${item.caption}
+          </a>
+        </p>
+      </blockquote>
+    </div>
+  `).join("");
+
+  loadInstagramEmbeds();
+}

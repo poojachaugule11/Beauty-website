@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | GloryTone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  body.contact-page-body {
+    background: #faf6f0;
+    color: #1c1816;
+    font-family: "Urbanist", "DM Sans", sans-serif;
+  }
+
+  .cp-wrap {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+.cp-split {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+    align-items: center;
+  }
+
+  .cp-split img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    max-height: 540px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .cp-split h2,
+  .cp-split > div > p {
+    text-align: left;
+  }
+
+
+
+  .cp-form {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+    justify-items: start;
+  }
+
+  .cp-form input,
+  .cp-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #d8c9ba;
+    background: #f6efe6;
+    color: #1c1816;
+    font-family: inherit;
+  }
+
+  .cp-form button {
+    padding: 12px 40px;
+    border: 0;
+    border-radius: 999px;
+    background: #6b8447;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .cp-form button:hover {
+    background: #586e38;
+  }
+
+  .cp-map iframe {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 0;
+  }
+
+  .cp-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 32px 20px 64px;
+  }
+
+  .cp-info div {
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .cp-info div + div {
+    border-left: 1px solid #d8c9ba;
+  }
+
+  .cp-info i {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: #6b8447;
+  }
+
+  /* Payment icons neat disnyasathi */
+  #gt-footer .ft-pay {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #gt-footer .ft-pay img {
+    display: block;
+    height: 24px;
+    width: auto;
+    background: #fff;
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 760px) {
+    .cp-split,
+    .cp-info {
+      grid-template-columns: 1fr;
+    }
+
+    .cp-info {
+      gap: 24px;
+    }
+
+    .cp-info div + div {
+      border-left: 0;
+    }
+
+    #gt-footer .ft-pay {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body class="contact-page-body">
+  <div id="topbar"></div>
+
+  <header>
+    <div class="container">
+      <nav aria-label="Primary">
+        <a href="index.html" class="brand">GloryTone</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#products">Shop</a></li>
+          <li><a href="index.html#blogs">Blog</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-profile">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="7.5" r="4.5" />
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+            </svg>
+          </button>
+          <a href="checkout.html" class="gt-cart-btn" aria-label="Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M5 7h14l1 14H4z" />
+              <path d="M9 10V6a3 3 0 0 1 6 0v4" />
+            </svg>
+            <span class="gt-cart-count">2</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contactPage"></main>
+
+  <footer id="gt-footer"></footer>
+
+  <script type="module" src="./assets/js/script.js"></script>
+</body>
+</html>
