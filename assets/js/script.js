@@ -10,14 +10,22 @@ import {
   products,
   testimonials,
   blogs,
+  BLOGS_DATA,
   uspsSection,
   promoData,
   memberBenefits,
   siteFooterData,
   reviewsMeta,
-  reviewsData
-
+  reviewsData,
+  aboutPageData,
+  termsPageData,
+  legalPageData
 } from "../data/data.js";
+
+const GT_PROFILE_ICON_SVG =
+  typeof window.GT_PROFILE_ICON_SVG === "string"
+    ? window.GT_PROFILE_ICON_SVG
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;
 
 function renderHero() {
   const heroEl = document.getElementById("hero");
@@ -84,7 +92,6 @@ function renderTopbar() {
     { code: "INR", label: "₹ INR" },
     { code: "USD", label: "$ USD" }
   ];
-  const languageLabel = topbarData.preferences?.language || "English";
   const savedCurrency = localStorage.getItem("glorytoneCurrency") || currencies[0]?.code || "INR";
 
   topbarEl.style.backgroundImage = `url("${topbarData.backgroundImage}")`;
@@ -107,10 +114,6 @@ function renderTopbar() {
         <span class="topbar-contact">
           ${topbarData.contactDetails.phone} | ${topbarData.contactDetails.email}
         </span>
-
-        <div class="topbar-locale">
-          <span class="topbar-lang">${languageLabel}</span>
-        </div>
       </div>
     </div>
   `;
@@ -136,14 +139,12 @@ function renderSkinTypePicker() {
     skinTypeSelector.types.find((t) => t.id === activeId) || skinTypeSelector.types[0];
 
   const renderPicksMarkup = (typeObj) => `
-   <div class="skin-picks-grid" role="region" aria-label="${typeObj.label} skin recommendations">
-  ${typeObj.picks
-    .map(
-      (item) => `
+    <div class="skin-picks-grid" role="region" aria-label="${typeObj.label} skin recommendations">
+      ${typeObj.picks
+        .map(
+          (item) => `
         <a href="${item.href}" class="skin-pick-card">
-        
-            <img src="${item.image}" alt="${item.name}" class="skin-pick-img" loading="lazy">
-          
+          <img src="${item.image}" alt="${item.name}" class="skin-pick-img" loading="lazy">
           <div class="skin-pick-meta">
             <span class="skin-pick-step">${item.step}</span>
             <h3 class="skin-pick-name">${item.name}</h3>
@@ -152,9 +153,9 @@ function renderSkinTypePicker() {
           </div>
         </a>
       `
-    )
-    .join("")}
-</div>
+        )
+        .join("")}
+    </div>
   `;
 
   host.innerHTML = `
@@ -257,28 +258,6 @@ function renderRemainingSections() {
     `;
   }
 
-// const colEl = document.getElementById("collections");
-// if (colEl && Array.isArray(categoryCollections)) {
-//   colEl.innerHTML = `
-//     <h2>Curated Collections</h2>
-    
-//       ${categoryCollections
-//         .map(
-//           (col) => `
-//         <article class="card" data-category-id="${col.categoryId || ""}">
-//           <img src="${col.image || ""}" alt="${col.collectionTitle || "Collection"}" loading="lazy">
-//           <h3 class="collectionT">${col.collectionTitle || ""}</h3>
-//           ${col.price ? `<p class="collection-price">${col.price}</p>` : ""}
-         
-         
-//         </article>
-//       `
-//         )
-//         .join("")}
-    
-//   `;
-// }
-
   const prodEl = document.getElementById("products");
   if (prodEl && Array.isArray(products)) {
     const badges = { "best-sellers": "Bestseller", "new-arrivals": "New", luxury: "Luxury" };
@@ -289,7 +268,6 @@ function renderRemainingSections() {
     const wishlist = load("gt-wishlist");
     const cart = load("gt-cart");
 
-    // dusri photo asel (image2) tar ti, nahitar product chi mahiti
     const back = (p) => p.image2
       ? `<img class="pk-back" src="${p.image2}" alt="">`
       : `<span class="pk-back pk-info">
@@ -301,11 +279,11 @@ function renderRemainingSections() {
       <h2 class="pc-heading">All Products</h2>
       <p class="pc-subtitle">Gentle, barrier-first skincare and everyday makeup for your daily routine.</p>
       <div class="pc-grid">
-        ${products.map((p) => {
+        ${products.map((p, i) => {
           const tag = p.tags.find((t) => badges[t]);
           const saved = wishlist.includes(p.id);
           return `
-          <article class="pc-card">
+          <article class="pc-card" data-aos="fade-up" data-aos-delay="${(i % 4) * 100}">
             <span class="pk-tag pk-${tag || "none"}">${badges[tag] || ""}</span>
             <div class="pk-top">
               <button type="button" class="pk-media" aria-label="More about ${p.title}">
@@ -322,6 +300,8 @@ function renderRemainingSections() {
         }).join("")}
       </div>
     `;
+
+    window.AOS?.init({ duration: 700, offset: 60, once: true });
 
     prodEl.addEventListener("click", (e) => {
       const media = e.target.closest(".pk-media");
@@ -342,6 +322,9 @@ function renderRemainingSections() {
         if (!cart.includes(id)) cart.push(id);
         btn.textContent = "Added ✓";
         localStorage.setItem("gt-cart", JSON.stringify(cart));
+        if (typeof window.syncCardButtons === "function") {
+          window.syncCardButtons();
+        }
       }
     });
   }
@@ -357,24 +340,38 @@ function renderRemainingSections() {
   }
 }
 
-// profile icon sign up
-const GT_PROFILE_ICON_SVG = `
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="8" r="3.8" stroke="currentColor" stroke-width="2.3"/>
-    <path d="M4.8 19.8c0-3.3 3.2-5.5 7.2-5.5s7.2 2.2 7.2 5.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-  </svg>
-`;
+function setCartBadgeCount(count) {
+  const num = Math.max(0, Number(count) || 0);
+  const cartBtns = document.querySelectorAll("#cartBtn, .cart-btn, .add-to-cart-icon, .gt-cart-btn");
+  if (!cartBtns.length) return;
 
-const GT_CART_ICON_SVG = `
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M8 8.5V6.6a4 4 0 0 1 8 0v1.9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-    <path d="M4.8 9h14.4l-1 10.2a2.2 2.2 0 0 1-2.2 2H8a2.2 2.2 0 0 1-2.2-2L4.8 9z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-  </svg>
-`;
+  cartBtns.forEach((btn, idx) => {
+    if (idx > 0) btn.remove();
+  });
+
+  const cartBtn = cartBtns[0];
+  cartBtn.dataset.count = String(num);
+
+  let badge = cartBtn.querySelector(".gt-cart-count");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "gt-cart-count";
+    cartBtn.appendChild(badge);
+  }
+
+  badge.textContent = num > 99 ? "99+" : String(num);
+  badge.style.display = num > 0 ? "inline-flex" : "none";
+}
 
 function ensureCartButtonBesideProfile(profileBtn) {
-  let cartBtn = document.querySelector("#cartBtn, .cart-btn, .add-to-cart-icon");
-  const container = profileBtn.closest(".nav-profile, .nav-actions") || profileBtn.parentElement;
+  const existing = document.querySelectorAll("#cartBtn, .cart-btn, .add-to-cart-icon, .gt-cart-btn");
+  const container = profileBtn?.closest(".nav-profile, .nav-actions") || profileBtn?.parentElement;
+
+  existing.forEach((btn, idx) => {
+    if (idx > 0) btn.remove();
+  });
+
+  let cartBtn = existing[0] || null;
 
   if (!cartBtn && container) {
     cartBtn = document.createElement("button");
@@ -386,17 +383,13 @@ function ensureCartButtonBesideProfile(profileBtn) {
   }
 
   if (cartBtn) {
-    const countText = (cartBtn.dataset.count || cartBtn.textContent || "").trim();
-    const numericCount = /^\d+$/.test(countText) && countText !== "0" ? countText : "";
+    const rawCount = (cartBtn.dataset.count || cartBtn.textContent || "").trim();
+    const numericCount = /^\d+$/.test(rawCount) && Number(rawCount) > 0 ? Number(rawCount) : 0;
+    cartBtn.dataset.count = String(numericCount);
     cartBtn.classList.add("gt-cart-btn");
     cartBtn.setAttribute("aria-label", "Cart");
-    cartBtn.innerHTML = `
-      ${GT_CART_ICON_SVG}
-      ${numericCount ? `<span class="gt-cart-count">${numericCount}</span>` : ""}
-    `;
   }
 
-  // Remove stray "Login Sign Up" text/link beside profile button if present
   if (container) {
     container.querySelectorAll("a, span, button").forEach((el) => {
       if (el === profileBtn || el === cartBtn || el.contains(profileBtn) || el.contains(cartBtn)) return;
@@ -407,6 +400,8 @@ function ensureCartButtonBesideProfile(profileBtn) {
     });
   }
 }
+
+window.setCartBadgeCount = setCartBadgeCount;
 
 function setupAuthModal() {
   const profileBtn = document.getElementById("profileBtn");
@@ -426,7 +421,7 @@ function setupAuthModal() {
 
   ensureCartButtonBesideProfile(profileBtn);
 
-function renderProfileButton() {
+  function renderProfileButton() {
     const savedUser = JSON.parse(localStorage.getItem("glorytoneUser") || "null");
     const savedName = (localStorage.getItem("gt-user-name") || savedUser?.name || "").trim();
     const savedPhone = (localStorage.getItem("gt-user-phone") || "").trim();
@@ -523,36 +518,9 @@ function renderProfileButton() {
   window.refreshGloryToneCartBtn = () => ensureCartButtonBesideProfile(profileBtn);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderTopbar();
-  renderHero();
-  renderSkinTypePicker();
-  renderEditorialBanners();
-  renderRemainingSections();
-  setupAuthModal();
-
-  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.from("#editorial .editorial-card", {
-      opacity: 0,
-      y: 28,
-      duration: 0.75,
-      stagger: 0.14,
-      ease: "power2.out",
-      clearProps: "transform",
-      scrollTrigger: {
-        trigger: "#editorial",
-        start: "top 82%",
-        once: true
-      }
-    });
-  }
-});
-
-// offer
 function renderPromo() {
   const el = document.getElementById("promo");
-  if (!el) return;
+  if (!el || !promoData) return;
 
   el.innerHTML = `
     <div class="promo-bg" style="background-image: url('${promoData.image}')"></div>
@@ -564,14 +532,10 @@ function renderPromo() {
     </div>
   `;
 }
-renderPromo();
 
-
-
-// member
 function renderMembers() {
   const el = document.getElementById("members");
-  if (!el) return;
+  if (!el || !Array.isArray(memberBenefits)) return;
 
   const cards = memberBenefits.map((b) => `
     <div class="member-card">
@@ -582,35 +546,47 @@ function renderMembers() {
   el.innerHTML = `
     <div class="member-head">
       <h2>The Many Benefits of Being a Member.</h2>
-    
     </div>
-     <button type="button" class="member-btn" id="memberJoin">Create My Account</button>
+    <button type="button" class="member-btn" id="memberJoin">Create My Account</button>
     <div class="member-window"><div class="member-track">${cards.repeat(4)}</div></div>
-   
-   `;
+  `;
 
   const modal = document.getElementById("authModal");
-  document.getElementById("memberJoin").onclick = () => {
-    document.getElementById("switchToSignupBtn").click();
-    modal.classList.add("open");
-  };
-
+  const joinBtn = document.getElementById("memberJoin");
+  if (joinBtn && modal) {
+    joinBtn.onclick = () => {
+      document.getElementById("switchToSignupBtn")?.click();
+      modal.classList.add("open");
+    };
+  }
 }
-renderMembers();
 
-// footer
 function renderSiteFooter() {
   const el = document.getElementById("gt-footer");
-  if (!el) return;
+  if (!el || !siteFooterData) return;
   const d = siteFooterData;
   const icon = (name) => `<i class="fa-brands fa-${name}"></i>`;
+
+  const footerLinkMap = {
+    "faq": "faq.html",
+    "privacy policy": "privacy-policy.html",
+    "terms & conditions": "privacy-policy.html#terms",
+    "terms and conditions": "privacy-policy.html#terms"
+  };
+
+  const getFooterHref = (link) => {
+    const key = String(link).trim().toLowerCase();
+    return footerLinkMap[key] || "#";
+  };
+
+  const hiddenInColumns = new Set(["privacy policy", "terms & conditions", "terms and conditions"]);
 
   el.innerHTML = `
     <div class="ft-wrap">
       <p class="ft-small">Follow us @</p>
       <h2 class="ft-title">Instagram</h2>
       <div class="ft-gallery">
-        ${d.photos.map((p) => `
+        ${(d.photos || []).map((p) => `
           <a href="#" class="ft-photo" aria-label="Instagram">
             <img src="assets/img/${p}" alt="${d.brand} product">
             <i class="fa-brands fa-instagram"></i>
@@ -620,26 +596,33 @@ function renderSiteFooter() {
         <div>
           <h3>${d.brand}</h3>
           <p>${d.about}</p>
-          <div class="ft-icons">${d.socials.map((s) => `<a href="#" aria-label="${s}">${icon(s)}</a>`).join("")}</div>
+          <div class="ft-icons">${(d.socials || []).map((s) => `<a href="#" aria-label="${s}">${icon(s)}</a>`).join("")}</div>
         </div>
-        ${d.columns.map((c) => `
-          <div><h4>${c.title}</h4>${c.links.map((l) => `<a href="#">${l}</a>`).join("")}</div>`).join("")}
+        ${(d.columns || []).map((c) => `
+          <div>
+            <h4>${c.title}</h4>
+            ${(c.links || [])
+              .filter((l) => !hiddenInColumns.has(String(l).trim().toLowerCase()))
+              .map((l) => `<a href="${getFooterHref(l)}">${l}</a>`)
+              .join("")}
+          </div>`).join("")}
         <div>
           <h4>Contact</h4>
-          <p><i class="fa-solid fa-house"></i> ${d.contact.address}</p>
-          <p><i class="fa-solid fa-envelope"></i> ${d.contact.email}</p>
-          <p><i class="fa-solid fa-phone"></i> ${d.contact.phone}</p>
+          <p><i class="fa-solid fa-house"></i> ${d.contact?.address || ""}</p>
+          <p><i class="fa-solid fa-envelope"></i> ${d.contact?.email || ""}</p>
+          <p><i class="fa-solid fa-phone"></i> ${d.contact?.phone || ""}</p>
         </div>
       </div>
       <div class="ft-bottom">
-        <span>© ${new Date().getFullYear()} ${d.brand}</span>
-        <div class="ft-icons">${d.payments.map(icon).join("")}</div>
+        <div class="ft-left">
+          <span>© ${new Date().getFullYear()} ${d.brand}</span>
+          <a href="${getFooterHref("Privacy Policy")}">Privacy Policy</a>
+          <a href="${getFooterHref("Terms & Conditions")}">Terms &amp; Conditions</a>
+        </div>
+        <div class="ft-icons">${(d.payments || []).map(icon).join("")}</div>
       </div>
     </div>`;
 
-        
-
-          // ===== ANIMATION =====
   if (!window.gsap) return;
 
   const items = el.querySelectorAll(".ft-small, .ft-title, .ft-photo, .ft-cols > div, .ft-bottom");
@@ -650,7 +633,6 @@ function renderSiteFooter() {
     if (!visible.length) return;
     visible.forEach((item) => observer.unobserve(item));
 
-    // images tayar honyachi vaat bagha
     const imgs = visible.flatMap((item) => [...item.querySelectorAll("img")]);
     await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
 
@@ -665,14 +647,7 @@ function renderSiteFooter() {
   }, { threshold: 0.15 });
 
   items.forEach((item) => observer.observe(item));
-  }                      // ✅ function ithe band
-renderSiteFooter();
-
-
-
-
-  // ratings
-
+}
 
 function createStarSvg() {
   return `
@@ -699,7 +674,7 @@ export function renderTestimonials() {
   const gridEl = document.getElementById("reviews-grid");
   const ctaEl = document.getElementById("reviews-cta");
 
-  if (!summaryEl || !gridEl || !ctaEl) return;
+  if (!summaryEl || !gridEl || !ctaEl || !reviewsMeta || !Array.isArray(reviewsData)) return;
 
   summaryEl.textContent = `Real reviews from real skin journeys • Over ${reviewsMeta.averageRating} average rating based on ${reviewsMeta.totalReviewsText}`;
   ctaEl.textContent = reviewsMeta.ctaText;
@@ -712,7 +687,7 @@ export function renderTestimonials() {
         .join("");
 
       return `
-        <article class="review-card" id="${item.id}">
+        <article class="review-card" id="${item.id}" >
           <div>
             <div class="reviewer-row">
               <img
@@ -755,18 +730,586 @@ export function renderTestimonials() {
     })
     .join("");
 
-  // Cards render zhalyavar GSAP refresh kara
   if (typeof ScrollTrigger !== "undefined") {
     ScrollTrigger.refresh();
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderTestimonials);
-} else {
-  renderTestimonials();
+function syncButtonsWithBag() {
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem("gt-cart-items")) || []; }
+  catch {}
+  const ids = items.map((item) => item.id);
+
+  localStorage.setItem("gt-cart", JSON.stringify(ids));
+
+  document.querySelectorAll(".pk-cart").forEach((btn) => {
+    btn.textContent = ids.includes(btn.dataset.id) ? "Added ✓" : "Add to cart";
+  });
 }
 
+document.addEventListener("click", () => setTimeout(syncButtonsWithBag, 0), true);
+window.addEventListener("pageshow", syncButtonsWithBag);
 
-// CHECKOUT
+const BANNER_META = {
+  "#about": { title: "About", breadcrumb: "HOME &gt; ABOUT" },
+  "#faq": { title: "FAQ", breadcrumb: "HOME &gt; FAQ" },
+  "#contact": { title: "Contact", breadcrumb: "HOME &gt; CONTACT" }
+};
 
+function updatePageBanner(hash) {
+  const titleEl = document.getElementById("gt-banner-title");
+  const crumbEl = document.getElementById("gt-banner-breadcrumb");
+  const bannerEl = document.getElementById("gt-page-banner");
+  const meta = BANNER_META[hash] || BANNER_META["#about"];
+
+  if (titleEl) titleEl.textContent = meta.title;
+  if (crumbEl) crumbEl.innerHTML = meta.breadcrumb;
+  if (bannerEl && aboutPageData?.banner?.image) {
+    bannerEl.style.setProperty("--gt-banner-bg", `url("${aboutPageData.banner.image}")`);
+  }
+}
+
+function renderAboutGlorytoneSection() {
+  if (!aboutPageData) return;
+
+  const { about, faq, videos } = aboutPageData;
+  const aboutEl = document.getElementById("gt-about-content");
+  const faqEl = document.getElementById("gt-faq-content");
+  const reviewsHeadEl = document.getElementById("gt-reviews-head");
+  const videoGridEl = document.getElementById("gt-video-grid");
+
+  const aboutImg = document.getElementById("gt-about-img");
+  if (aboutImg && about?.image) {
+    aboutImg.src = about.image;
+    aboutImg.alt = about.imageAlt || about.title || "GloryTone skincare";
+    aboutImg.onerror = () => {
+      aboutImg.style.display = "none";
+    };
+  }
+
+  if (aboutEl && about) {
+    aboutEl.innerHTML = `
+      <span class="gt-eyebrow">${about.eyebrow}</span>
+      <h2>${about.title}</h2>
+      <p class="gt-split-desc">${about.description}</p>
+      <ul class="gt-check-list">
+        ${(about.highlights || []).map((item) => `<li>${item}</li>`).join("")}
+      </ul>
+      <a href="#products" class="gt-about-btn">View All</a>
+    `;
+  }
+
+  const faqImg = document.getElementById("gt-faq-img");
+  if (faqImg && faq?.image) {
+    faqImg.src = faq.image;
+    faqImg.alt = faq.imageAlt || faq.title || "GloryTone FAQ";
+    faqImg.onerror = () => {
+      faqImg.style.display = "none";
+    };
+  }
+
+  if (faqEl && faq) {
+    faqEl.innerHTML = `
+      <span class="gt-eyebrow">${faq.eyebrow}</span>
+      <h2>${faq.title}</h2>
+      <div class="gt-faq-list">
+        ${(faq.items || [])
+          .map(
+            (item) => `
+          <details class="gt-faq-item" ${item.open ? "open" : ""}>
+            <summary>${item.question}</summary>
+            <p>${item.answer}</p>
+          </details>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  if (reviewsHeadEl && videos) {
+    reviewsHeadEl.innerHTML = `
+      <span class="gt-eyebrow">${videos.eyebrow}</span>
+      <h2>${videos.title}</h2>
+    `;
+  }
+
+  if (videoGridEl && videos?.items) {
+    videoGridEl.innerHTML = videos.items
+      .slice(0, 3)
+      .map((item, idx) => {
+        const hasVideo = Boolean(item.videoUrl && item.videoUrl.trim());
+        const posterAttr = item.poster ? ` poster="${item.poster}"` : "";
+
+        if (hasVideo) {
+          return `
+            <div class="gt-video-slot">
+              <video controls preload="metadata"${posterAttr}>
+                <source src="${item.videoUrl}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="gt-video-slot" data-author="${item.author || ""}" data-quote="${item.quote || ""}">
+            <div class="gt-video-empty">
+              <span class="gt-play-circle"><i class="fa-solid fa-play"></i></span>
+              <p>Customer Video ${idx + 1}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+}
+
+const FALLBACK_TERMS_DATA = {
+  eyebrow: "LEGAL & STORE POLICIES",
+  title: "Terms & Conditions",
+  breadcrumb: "HOME > TERMS & CONDITIONS",
+  intro: "Please read these Terms & Conditions carefully before browsing or placing an order on GloryTone.",
+  sections: [
+    {
+      heading: "1. Acceptance of Terms",
+      body: "By accessing and using the GloryTone storefront, you agree to comply with these Terms & Conditions and all applicable laws."
+    },
+    {
+      heading: "2. Skincare Products & Patch Testing",
+      body: "GloryTone products are formulated for cosmetic skincare routines. Always perform a patch test prior to regular use and discontinue if irritation occurs."
+    },
+    {
+      heading: "3. Orders, Pricing & Availability",
+      body: "All product listings, prices, and promotional offers are subject to availability and may change without prior notice."
+    },
+    {
+      heading: "4. Shipping, Returns & Refunds",
+      body: "Shipping timelines and return eligibility follow store policy. Opened or unsealed skincare products are not eligible for return unless received damaged or incorrect."
+    },
+    {
+      heading: "5. Contact Support",
+      body: "For questions regarding these terms or your order, reach out through our Contact section."
+    }
+  ]
+};
+
+function renderTermsPage() {
+  const section = document.getElementById("terms");
+  if (!section) return;
+  const data = typeof termsPageData !== "undefined" && termsPageData ? termsPageData : FALLBACK_TERMS_DATA;
+
+  const titleEl = document.getElementById("gt-terms-title");
+  const breadcrumbEl = document.getElementById("gt-terms-breadcrumb");
+  const eyebrowEl = document.getElementById("gt-terms-eyebrow");
+  const headingEl = document.getElementById("gt-terms-heading");
+  const introEl = document.getElementById("gt-terms-intro");
+  const listEl = document.getElementById("gt-terms-list");
+
+  if (titleEl) titleEl.textContent = data.title;
+  if (breadcrumbEl) breadcrumbEl.textContent = data.breadcrumb;
+  if (eyebrowEl) eyebrowEl.textContent = data.eyebrow;
+  if (headingEl) headingEl.textContent = data.title;
+  if (introEl) introEl.textContent = data.intro;
+
+  if (listEl && Array.isArray(data.sections)) {
+    listEl.innerHTML = data.sections
+      .map(
+        (item) => `
+        <div class="gt-routine-box">
+          <h3>${item.heading}</h3>
+          <p class="gt-split-desc" style="margin: 0;">${item.body}</p>
+        </div>`
+      )
+      .join("");
+  }
+}
+
+function renderLegalPage() {
+  const el = document.getElementById("legalPage");
+  if (!el || typeof legalPageData === "undefined" || !Array.isArray(legalPageData)) return;
+
+  const block = ([heading, body]) =>
+    `<h3>${heading}</h3>` +
+    (Array.isArray(body)
+      ? `<ul>${body.map((t) => `<li>${t}</li>`).join("")}</ul>`
+      : `<p>${body}</p>`);
+
+  el.innerHTML = `
+    <div class="lg-head"><h1>Glorytone – Privacy Policy &amp; Terms of Use</h1></div>
+    <nav class="lg-nav"><a href="#privacy">Privacy Policy</a> <a href="#terms">Terms of Use</a></nav>
+    ${legalPageData
+      .map(
+        (s) => `
+      <section class="lg-card" id="${s.id}">
+        <h2>${s.title}</h2>
+        <p>${s.intro}</p>
+        ${s.blocks.map(block).join("")}
+      </section>`
+      )
+      .join("")}
+    <div class="lg-foot">
+      <p>© ${new Date().getFullYear()} <strong>Glorytone Bodycare</strong>. All rights reserved. | <a href="index.html">Home</a></p>
+      <p>Glow with confidence – powered by nature &amp; science.</p>
+    </div>`;
+
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+// =========================================
+// Blogs View + Filters + Pagination + Modal
+// =========================================
+const APP_PAGE_HASHES = new Set(["#about", "#faq", "#contact"]);
+let activeBlogCategory = "All Posts";
+let currentBlogPage = 1;
+const BLOGS_PER_PAGE = 4;
+
+function getBlogDataSource() {
+  if (typeof BLOGS_DATA !== "undefined" && BLOGS_DATA?.posts?.length) {
+    return BLOGS_DATA;
+  }
+  if (window.BLOGS_DATA?.posts?.length) {
+    return window.BLOGS_DATA;
+  }
+  if (typeof blogs !== "undefined" && Array.isArray(blogs) && blogs.length) {
+    return {
+      banner: {
+        title: "News & Blogs",
+        breadcrumb: "HOME > BLOGS",
+        image: "assets/img/about-banner.jpg"
+      },
+      categories: ["All Posts", "Natural Ingredients", "Natural Glow", "Hydration & Protection"],
+      tags: [],
+      posts: blogs
+    };
+  }
+  return {
+    banner: {
+      title: "News & Blogs",
+      breadcrumb: "HOME > BLOGS",
+      image: "assets/img/about-banner.jpg"
+    },
+    categories: ["All Posts"],
+    tags: [],
+    posts: []
+  };
+}
+
+export function renderBlogsSection() {
+  const blogsContainer = document.getElementById("blogs");
+  if (!blogsContainer) return;
+
+  const { banner, categories: blogCategories, tags: blogTags = [], posts: allPosts } = getBlogDataSource();
+  const filteredPosts =
+    !activeBlogCategory || activeBlogCategory === "All Posts"
+      ? allPosts
+      : allPosts.filter((post) => post.category === activeBlogCategory);
+
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / BLOGS_PER_PAGE));
+  if (currentBlogPage > totalPages) currentBlogPage = 1;
+
+  const startIdx = (currentBlogPage - 1) * BLOGS_PER_PAGE;
+  const visiblePosts = filteredPosts.slice(startIdx, startIdx + BLOGS_PER_PAGE);
+
+  blogsContainer.innerHTML = `
+    <div class="gt-blog-hero" style="background-image: url('${banner.image}')">
+      <div class="gt-blog-hero-overlay">
+        <h1 class="gt-blog-hero-title">${banner.title}</h1>
+        <p class="gt-blog-breadcrumb">${banner.breadcrumb}</p>
+      </div>
+    </div>
+
+    <div class="gt-blog-layout">
+      <aside class="gt-blog-sidebar" aria-label="Blog filters and recent posts">
+        <div class="gt-sidebar-block">
+          <h3 class="gt-sidebar-heading">Categories</h3>
+          <ul class="gt-category-list">
+            ${blogCategories
+              .map(
+                (cat) => `
+              <li>
+                <button type="button" class="gt-category-btn ${activeBlogCategory === cat ? "is-active" : ""}" data-category="${cat}">
+                  <span>${cat}</span><span>+</span>
+                </button>
+              </li>`
+              )
+              .join("")}
+          </ul>
+        </div>
+
+        ${
+          blogTags.length
+            ? `<div class="gt-sidebar-block">
+                <h3 class="gt-sidebar-heading">Tags</h3>
+                <div class="gt-tags-wrap">
+                  ${blogTags
+                    .map(
+                      (tag) => `
+                    <button type="button" class="gt-tag-pill ${activeBlogCategory === tag.category ? "is-active" : ""}" data-tag-category="${tag.category}">
+                      ${tag.label}
+                    </button>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
+
+        <div class="gt-sidebar-block">
+          <h3 class="gt-sidebar-heading">Recent Posts</h3>
+          <div class="gt-recent-list">
+            ${allPosts
+              .slice(0, 3)
+              .map(
+                (post) => `
+              <button type="button" class="gt-recent-item" data-post-id="${post.id}">
+                <img src="${post.image}" alt="${post.title}" class="gt-recent-thumb" loading="lazy">
+                <div class="gt-recent-meta">
+                  <span class="gt-recent-date">${post.shortDate || post.date || ""}</span>
+                  <h4 class="gt-recent-title">${post.title}</h4>
+                </div>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      </aside>
+
+      <div class="gt-blog-main">
+        ${
+          activeBlogCategory !== "All Posts"
+            ? `<div class="gt-active-filter-bar">
+                <span>Showing: <strong>${activeBlogCategory}</strong> (${filteredPosts.length})</span>
+                <button type="button" id="resetBlogFilterBtn" class="gt-reset-filter-btn">Reset</button>
+              </div>`
+            : ""
+        }
+
+        <div class="gt-blog-grid">
+          ${visiblePosts
+            .map(
+              (post) => `
+            <article class="gt-blog-card">
+              <div class="gt-blog-thumb-wrap" data-post-id="${post.id}">
+                <img src="${post.image}" alt="${post.title}" class="gt-blog-thumb" loading="lazy">
+              </div>
+              <div class="gt-blog-meta">${post.date || ""} &nbsp;|&nbsp; ${(post.category || "").toUpperCase()}</div>
+              <h2 class="gt-blog-title" data-post-id="${post.id}">${post.title}</h2>
+              <p class="gt-blog-excerpt">${post.excerpt || ""}</p>
+              <button type="button" class="gt-blog-readmore" data-post-id="${post.id}">Read more</button>
+            </article>`
+            )
+            .join("")}
+        </div>
+
+<nav class="gt-blog-pagination" aria-label="Blog pagination">
+          ${Array.from({ length: totalPages }, (_, idx) => idx + 1)
+            .map(
+              (pageNum) => `
+            <button type="button" class="gt-page-btn ${currentBlogPage === pageNum ? "is-active" : ""}" data-page="${pageNum}">
+              ${pageNum}
+            </button>`
+            )
+            .join("")}
+          <button
+            type="button"
+            class="gt-page-arrow"
+            id="nextBlogPageBtn"
+            aria-label="Next page"
+            ${currentBlogPage >= totalPages ? "disabled" : ""}
+          >
+            &rarr;
+          </button>
+        </nav>
+      </div>
+    </div>
+  `;
+
+  blogsContainer.querySelectorAll("[data-category]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeBlogCategory = btn.getAttribute("data-category");
+      currentBlogPage = 1;
+      renderBlogsSection();
+    });
+  });
+
+  blogsContainer.querySelectorAll("[data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentBlogPage = Number(btn.getAttribute("data-page"));
+      renderBlogsSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  blogsContainer.querySelector("#nextBlogPageBtn")?.addEventListener("click", () => {
+    if (currentBlogPage < totalPages) {
+      currentBlogPage += 1;
+      renderBlogsSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  blogsContainer.querySelectorAll("[data-tag-category]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeBlogCategory = btn.getAttribute("data-tag-category");
+      currentBlogPage = 1;
+      renderBlogsSection();
+    });
+  });
+
+  blogsContainer.querySelector("#resetBlogFilterBtn")?.addEventListener("click", () => {
+    activeBlogCategory = "All Posts";
+    currentBlogPage = 1;
+    renderBlogsSection();
+  });
+
+  blogsContainer.querySelectorAll("[data-post-id]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const id = el.getAttribute("data-post-id");
+      const post = allPosts.find((item) => String(item.id) === String(id));
+      const modal = document.getElementById("blogReaderModal");
+      const modalContent = document.getElementById("blogModalContent");
+      if (!post || !modal || !modalContent) return;
+
+      const paras = Array.isArray(post.content) ? post.content : post.excerpt ? [post.excerpt] : [];
+      modalContent.innerHTML = `
+        <img src="${post.image}" alt="${post.title}" class="gt-blog-modal-img">
+        <div class="gt-blog-meta">${post.date || ""} &nbsp;|&nbsp; ${(post.category || "").toUpperCase()}</div>
+        <h2 class="gt-blog-modal-title">${post.title}</h2>
+        <div class="gt-blog-modal-body">${paras.map((p) => `<p>${p}</p>`).join("")}</div>
+      `;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  blogsContainer.querySelectorAll("[data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentBlogPage = Number(btn.getAttribute("data-page")) || 1;
+      renderBlogsSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+
+function closeBlogModal() {
+  const modal = document.getElementById("blogReaderModal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function setActiveView(viewName, scrollTarget = null, smooth = true) {
+  const homeView = document.getElementById("homeView");
+  const pagesView = document.getElementById("pagesView");
+  const blogPageView = document.getElementById("blogPageView");
+  const membersSection = document.getElementById("members");
+  const termsSection = document.getElementById("terms");
+
+  if (homeView) homeView.style.display = viewName === "home" ? "block" : "none";
+  if (pagesView) pagesView.style.display = viewName === "pages" ? "block" : "none";
+  if (blogPageView) blogPageView.style.display = viewName === "blog" ? "block" : "none";
+  if (membersSection) membersSection.style.display = viewName === "home" ? "" : "none";
+  if (termsSection && viewName !== "terms") termsSection.style.display = "none";
+
+  if (viewName === "pages") {
+    document.body.classList.add("show-pages-only");
+    updatePageBanner(scrollTarget || "#about");
+  } else if (viewName === "blog") {
+    document.body.classList.remove("show-pages-only");
+    renderBlogsSection();
+  } else {
+    document.body.classList.remove("show-pages-only");
+  }
+
+  const behavior = smooth ? "smooth" : "auto";
+  if (scrollTarget && scrollTarget !== "#top") {
+    const targetEl = document.querySelector(scrollTarget);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior, block: "start" });
+      return;
+    }
+  }
+  window.scrollTo({ top: 0, behavior });
+}
+
+function syncRouteFromHash() {
+  const hash = window.location.hash;
+  if (hash === "#blogs") {
+    setActiveView("blog", null, false);
+  } else if (APP_PAGE_HASHES.has(hash)) {
+    setActiveView("pages", hash === "#about" ? null : hash, false);
+  } else {
+    setActiveView("home", hash && hash !== "#top" ? hash : null, false);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderTopbar();
+  renderHero();
+  renderSkinTypePicker();
+  renderEditorialBanners();
+  renderRemainingSections();
+  renderPromo();
+  renderMembers();
+  renderSiteFooter();
+  renderTestimonials();
+  renderAboutGlorytoneSection();
+  renderTermsPage();
+  renderLegalPage();
+  syncButtonsWithBag();
+  setupAuthModal();
+  syncRouteFromHash();
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from("#editorial .editorial-card", {
+      opacity: 0,
+      y: 28,
+      duration: 0.75,
+      stagger: 0.14,
+      ease: "power2.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: "#editorial",
+        start: "top 82%",
+        once: true
+      }
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = (link.getAttribute("href") || "").trim();
+      if (!href || href === "#") return;
+
+      if (href === "#blogs") {
+        e.preventDefault();
+        window.history.pushState(null, "", "#blogs");
+        setActiveView("blog", null, true);
+      } else if (APP_PAGE_HASHES.has(href)) {
+        e.preventDefault();
+        window.history.pushState(null, "", href);
+        setActiveView("pages", href === "#about" ? null : href, true);
+      } else if (href === "#top" || link.textContent.trim().toLowerCase() === "home") {
+        e.preventDefault();
+        window.history.pushState(null, "", "#top");
+        setActiveView("home", null, true);
+      } else {
+        setActiveView("home", href, true);
+      }
+    });
+  });
+
+  window.addEventListener("hashchange", syncRouteFromHash);
+  window.addEventListener("popstate", syncRouteFromHash);
+
+  document.getElementById("closeBlogModalBtn")?.addEventListener("click", closeBlogModal);
+  document.getElementById("closeBlogModalBackdrop")?.addEventListener("click", closeBlogModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeBlogModal();
+  });
+});

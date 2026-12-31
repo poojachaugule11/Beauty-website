@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ • GloryTone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F1EAE4;
+      --bg-soft: #FAF5F0;
+      --surface: #FFFDFB;
+      --border: #E2D3C5;
+      --text: #1E293B;
+      --muted: #685950;
+      --accent: #8C5A4E;
+      --accent-dark: #71463B;
+      --accent-tint: #F4E6DF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Top Minimal Header */
+    .gt-faq-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(241, 234, 228, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gt-faq-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .gt-faq-brand {
+      font-family: "Urbanist", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .gt-faq-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .gt-faq-menu a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .gt-faq-menu a:hover,
+    .gt-faq-menu a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .gt-nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .gt-nav-cta:hover {
+      background: var(--accent);
+    }
+
+    /* Editorial Banner */
+    .gt-faq-banner {
+      max-width: 1180px;
+      margin: 2.25rem auto 1.75rem;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .gt-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    .gt-faq-banner h1 {
+      font-family: "Urbanist", sans-serif;
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .gt-faq-banner p {
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 52ch;
+    }
+
+    .gt-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .gt-ghost-btn {
+      border: 1px solid #D5C2B2;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .gt-ghost-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Split Layout */
+    .gt-faq-shell {
+      max-width: 1180px;
+      margin: 0 auto 4.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sticky Left Sidebar */
+    .gt-sidebar {
+      position: sticky;
+      top: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .gt-side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.2rem;
+      box-shadow: 0 10px 26px rgba(92, 64, 48, 0.05);
+    }
+
+    .gt-search-wrap {
+      position: relative;
+      margin-bottom: 0.65rem;
+    }
+
+    .gt-search-wrap i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .gt-search-input {
+      width: 100%;
+      padding: 0.72rem 0.85rem 0.72rem 2.45rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gt-search-input:focus {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .gt-result-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-left: 0.15rem;
+    }
+
+    .gt-topic-heading {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .gt-topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gt-topic-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.6rem 0.75rem;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s ease;
+    }
+
+    .gt-topic-btn:hover {
+      background: var(--bg-soft);
+      color: var(--accent);
+    }
+
+    .gt-topic-btn.active {
+      background: var(--accent-tint);
+      border-color: #E2C6BA;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .gt-topic-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(140, 90, 78, 0.12);
+      color: var(--accent-dark);
+    }
+
+    .gt-help-box {
+      background: linear-gradient(160deg, #FFFDFB 0%, #F6ECE3 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+
+    .gt-help-box h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .gt-help-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .gt-help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .gt-help-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Right FAQ Column */
+    .gt-faq-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .gt-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #DFCFC0;
+    }
+
+    .gt-group-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .gt-group-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .gt-group-title h2 {
+      font-family: "Urbanist", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gt-group-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .gt-q-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    details.gt-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    details.gt-item[open] {
+      border-color: #C9A99A;
+      box-shadow: 0 12px 26px rgba(92, 64, 48, 0.07);
+    }
+
+    details.gt-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    details.gt-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .gt-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    details.gt-item[open] .gt-plus {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .gt-answer {
+      padding: 0 1.2rem 1.15rem;
+      font-size: 0.92rem;
+      color: #4D4039;
+      line-height: 1.68;
+    }
+
+    .gt-empty {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .gt-simple-footer {
+      border-top: 1px solid var(--border);
+      background: #E8DDD2;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .gt-simple-footer a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 0.65rem;
+      font-weight: 500;
+    }
+
+    .gt-simple-footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .gt-faq-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .gt-sidebar {
+        position: static;
+      }
+
+      .gt-topic-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .gt-topic-btn {
+        width: auto;
+        border: 1px solid var(--border);
+        background: var(--bg-soft);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gt-faq-menu {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="gt-faq-nav">
+    <div class="gt-faq-nav-inner">
+      <a href="index.html" class="gt-faq-brand">GloryTone</a>
+      <nav class="gt-faq-menu">
+        <a href="index.html">Home</a>
+        <a href="index.html#skinTypePicker">Skin Guide</a>
+        <a href="faq.html" class="active">FAQ</a>
+        <a href="privacy-policy.html">Privacy</a>
+      </nav>
+      <a href="index.html" class="gt-nav-cta">
+        <i class="fa-solid fa-arrow-left"></i> Storefront
+      </a>
+    </div>
+  </header>
+
+  <section class="gt-faq-banner">
+    <div>
+      <span class="gt-kicker">Skincare &amp; Order Concierge</span>
+      <h1>Answers for a calmer,<br/>brighter routine.</h1>
+      <p>Everything you need to know about barrier-friendly formulas, daily layering, shipping timelines, and easy returns.</p>
+    </div>
+    <div class="gt-toolbar-actions">
+      <button type="button" class="gt-ghost-btn" id="expandAllBtn">Expand All</button>
+      <button type="button" class="gt-ghost-btn" id="collapseAllBtn">Collapse All</button>
+    </div>
+  </section>
+
+  <main class="gt-faq-shell">
+    <aside class="gt-sidebar">
+      <div class="gt-side-card">
+        <div class="gt-search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="gtSearch" class="gt-search-input" placeholder="Search questions..." />
+        </div>
+        <p class="gt-result-note" id="gtCountNote"></p>
+      </div>
+
+      <div class="gt-side-card">
+        <p class="gt-topic-heading">Topics</p>
+        <div class="gt-topic-list" id="gtTopicList"></div>
+      </div>
+
+      <div class="gt-help-box">
+        <h3>Need personal help?</h3>
+        <p>Unsure which cleanser or cream fits your routine right now?</p>
+        <a href="index.html#testimonials" class="gt-help-link">
+          Explore community picks <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </aside>
+
+    <div class="gt-faq-main">
+      <div id="gtFaqContainer" style="display:flex;flex-direction:column;gap:2rem;"></div>
+      <div class="gt-empty" id="gtEmpty">
+        No questions matched your search. Try words like <strong>glow</strong>, <strong>delivery</strong>, or <strong>refund</strong>.
+      </div>
+    </div>
+  </main>
+
+  <footer class="gt-simple-footer">
+    <span>© 2026 GloryTone</span> •
+    <a href="index.html">Home</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+    const groups = [
+      {
+        id: "routine",
+        title: "Formulas & Daily Routine",
+        subtitle: "Layering, skin types & results",
+        icon: "fa-solid fa-sparkles",
+        faqs: [
+          {
+            q: "How do I layer GloryTone products in my daily routine?",
+            a: "Begin with a gentle cleanser on damp skin, apply your hydrating or targeted serum, lock in moisture with your daily cream, and finish with SPF during daytime hours."
+          },
+          {
+            q: "Are your formulas safe for sensitive or reactive skin?",
+            a: "Yes. Every formula is designed around barrier comfort and balanced hydration. If your skin is easily reactive, patch-test on the jawline for 24 hours before full application."
+          },
+          {
+            q: "When will I notice a difference in my skin?",
+            a: "Immediate softness and hydration often show up within days, while tone clarity and smoother texture typically build over 3 to 6 weeks of steady use."
+          }
+        ]
+      },
+      {
+        id: "orders",
+        title: "Orders & Checkout",
+        subtitle: "Payments & order changes",
+        icon: "fa-solid fa-bag-shopping",
+        faqs: [
+          {
+            q: "What payment options are available?",
+            a: "You can check out using UPI, major credit/debit cards (Visa, Mastercard), and PayPal depending on the options enabled at checkout."
+          },
+          {
+            q: "Can I update my address or cancel an order?",
+            a: "Yes, as long as your order has not left our dispatch hub yet. Reach out quickly with your order details so we can help."
+          }
+        ]
+      },
+      {
+        id: "shipping",
+        title: "Shipping & Returns",
+        subtitle: "Delivery speed, tracking & refunds",
+        icon: "fa-solid fa-box-open",
+        faqs: [
+          {
+            q: "How fast is delivery?",
+            a: "Most orders ship within 24–48 business hours and arrive within 3–6 working days, with tracking shared once dispatched."
+          },
+          {
+            q: "How do returns and refunds work?",
+            a: "Unopened, tamper-sealed products are eligible for return within 7 days of delivery. Once inspected, refunds are issued to your original payment method within 5–7 working days."
+          }
+        ]
+      }
+    ];
+
+    let selectedTopic = "ALL";
+    let queryText = "";
+
+    const topicListEl = document.getElementById("gtTopicList");
+    const containerEl = document.getElementById("gtFaqContainer");
+    const searchEl = document.getElementById("gtSearch");
+    const countNoteEl = document.getElementById("gtCountNote");
+    const emptyEl = document.getElementById("gtEmpty");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+    const totalCount = groups.reduce((acc, g) => acc + g.faqs.length, 0);
+
+    function drawTopics() {
+      const topics = [
+        { id: "ALL", label: "All Topics", count: totalCount },
+        ...groups.map(g => ({ id: g.id, label: g.title, count: g.faqs.length }))
+      ];
+
+      topicListEl.innerHTML = topics.map(t => `
+        <button type="button" class="gt-topic-btn ${selectedTopic === t.id ? "active" : ""}" data-topic="${t.id}">
+          <span>${t.label}</span>
+          <span class="gt-topic-pill">${t.count}</span>
+        </button>
+      `).join("");
+
+      topicListEl.querySelectorAll(".gt-topic-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedTopic = btn.dataset.topic;
+          drawTopics();
+          drawFaqs();
+        });
+      });
+    }
+
+    function drawFaqs() {
+      const needle = queryText.trim().toLowerCase();
+      let visibleItems = 0;
+
+      const html = groups
+        .filter(g => selectedTopic === "ALL" || g.id === selectedTopic)
+        .map(g => {
+          const matches = g.faqs.filter(item =>
+            !needle || item.q.toLowerCase().includes(needle) || item.a.toLowerCase().includes(needle)
+          );
+          if (!matches.length) return "";
+          visibleItems += matches.length;
+
+          
+          return `
+            <section>
+              <div class="gt-group-header">
+                <div class="gt-group-title">
+                 
+                  <h2>${g.title}</h2>
+                </div>
+                <span class="gt-group-sub">${g.subtitle}</span>
+              </div>
+              <div class="gt-q-stack">
+                ${matches.map((f, i) => `
+                  <details class="gt-item" ${i === 0 && !needle ? "open" : ""}>
+                    <summary>
+                      <span>${f.q}</span>
+                      <span class="gt-plus"><i class="fa-solid fa-plus"></i></span>
+                    </summary>
+                    <div class="gt-answer">${f.a}</div>
+                  </details>
+                `).join("")}
+              </div>
+            </section>
+          
+          `;
+        })
+        .join("");
+
+      containerEl.innerHTML = html;
+      emptyEl.style.display = visibleItems ? "none" : "block";
+      countNoteEl.textContent = `${visibleItems} of ${totalCount} answers shown`;
+    }
+
+    searchEl.addEventListener("input", e => {
+      queryText = e.target.value;
+      drawFaqs();
+    });
+
+    expandAllBtn.addEventListener("click", () => {
+      containerEl.querySelectorAll("details.gt-item").forEach(d => { d.open = true; });
+    });
+
+    collapseAllBtn.addEventListener("click", () => {
+      containerEl.querySelectorAll("details.gt-item").forEach(d => { d.open = false; });
+    });
+
+    drawTopics();
+    drawFaqs();
+  </script>
+</body>
+</html>

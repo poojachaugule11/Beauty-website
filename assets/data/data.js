@@ -53,24 +53,23 @@ export const topbarData = {
   ],
   contactDetails: {
     phone: "+91 20 5550 1948",
+    
     email: "care@velourabeauty.example",
     supportHours: "Mon–Sat, 9:30 AM – 6:30 PM IST",
     studioLocation: "Pune, Maharashtra, India"
   },
-  preferences: {
-    language: "English"
-  }
+ 
 };
 
 export const categories = [
   {
     id: "face-wash",
-    title: "Face Wash & Cleansers",
+    title: "Vitamin C Glow Cream",
     image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80"
   },
   {
     id: "foundation",
-    title: "Foundation & Skin Tints",
+    title: "Green Apple Face Wash",
     image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=80"
   },
   {
@@ -619,7 +618,16 @@ export const siteFooterData = {
   columns: [
     { title: "Assistance", links: ["Contact", "Track Order", "Stores"] },
     { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
-    { title: "Support", links: ["FAQ", "Shipping & Returns", "Size Guide"] }
+    {
+      title: "Support",
+      links: [
+        "FAQ",
+        "Shipping & Returns",
+        "Size Guide",
+        "Privacy Policy",
+        "Terms & Conditions"
+      ]
+    }
   ],
   contact: {
     address: "Pune, Maharashtra, India",
@@ -628,7 +636,6 @@ export const siteFooterData = {
   },
   payments: ["cc-visa", "cc-mastercard", "cc-paypal"]
 };
-
 
 // ratings
 export const reviewsMeta = {
@@ -738,4 +745,265 @@ export const checkoutPageData = {
     "3 to simulate a gateway failure",
   ],
   submitLabel: "Pay now",
+};
+
+
+// about
+export const aboutPageData = {
+  banner: {
+    title: "About",
+    breadcrumb: "HOME > ABOUT",
+    image: "assets/img/about-banner.jpg"
+  },
+  about: {
+    eyebrow: "WHY CHOOSE GLORYTONE FACE CREAM?",
+    title: "Gentle, Barrier-First Care for Everyday Glow",
+    description:
+      "Crafted with a lightweight Vitamin C & E formula that hydrates, protects against UV damage, fades tan and dark spots, and leaves skin soft without heaviness or greasiness.",
+    image:  "assets/img/about-banner.jpg",
+    imageAlt: "Glorytone Face Cream skincare routine",
+    highlights: [
+      "Natural & Skin-Friendly Ingredients",
+      "Dermatologically Tested & Safe",
+      "Fast & Free Shipping",
+      "100% Satisfaction Guarantee"
+    ],
+    howToUseTitle: "How to Use",
+    howToUseSteps: [
+      "Take the required amount and gently massage in an upward-outward circular motion",
+      "Don’t forget the neck area!",
+      "Use daily in your AM & PM routine"
+    ],
+    instructionsTitle: "Application Instructions",
+    instructions: [
+      "Start with clean, dry skin before application.",
+      "Apply a small amount evenly across the desired area.",
+      "Gently massage in circular motions until fully absorbed."
+    ]
+  },
+  faq: {
+    eyebrow: "GENERAL QUERIES",
+    title: "Frequently Asked Questions",
+    image: "assets/img/faq-treatment.jpg",
+    imageAlt: "Skincare application treatment",
+    items: [
+      {
+        question: "Is Glorytone Face Cream suitable for sensitive, dry, or oily skin?",
+        answer:
+          "Yes. Its lightweight, non-greasy formula absorbs quickly without clogging pores and suits sensitive, dry, oily, acne-prone, and mature skin types.",
+        open: true
+      },
+      {
+        question: "How does the Vitamin C & E formula help my skin?",
+        answer:
+          "It helps brighten dull skin, fade tan and dark spots, even out skin tone, boost hydration, and support protection against daily UV and environmental stress.",
+        open: false
+      },
+      {
+        question: "How should I apply it in my daily routine?",
+        answer:
+          "Start with clean, dry skin, apply a small amount evenly across your face and neck, and massage gently in circular motions until absorbed in your AM & PM routine.",
+        open: false
+      },
+      {
+        question: "What about shipping and satisfaction guarantee?",
+        answer:
+          "We offer fast & free shipping along with a 100% satisfaction guarantee on your order.",
+        open: false
+      }
+    ]
+  },
+  videos: {
+    eyebrow: "TESTIMONIALS",
+    title: "What People Are Saying",
+    items: [
+      {
+        author: "ANIKA KAPOOR",
+        quote:
+          "As someone with sensitive skin, I'm always cautious about new products, but Glorytone is amazing! It's suitable for all skin types, and I've had no irritation at all. The Vitamin C & E formula has faded my tan and given me a natural glow.",
+        videoUrl: "",
+        poster: ""
+      },
+      {
+        author: "AAROHI SINGH",
+        quote:
+          "Glorytone Face Cream has become a staple in my skincare routine! It brightens my skin from the very first use, and the glow is unreal. I love how it protects against UV damage since I'm outdoors a lot.",
+        videoUrl: "",
+        poster: ""
+      },
+      {
+        author: "SAANVI PATEL",
+        quote:
+          "I've been using Glorytone for a month, and it's incredible for my mature skin. It reduces dark spots and evens my skin tone beautifully. The 2x moisture boost keeps my skin soft and supple.",
+        videoUrl: "",
+        poster: ""
+      }
+    ]
+  }
+};
+
+// tearm and condition
+export const termsPageData = {
+  eyebrow: "LEGAL & STORE POLICIES",
+  title: "Terms & Conditions",
+  breadcrumb: "HOME / TERMS & CONDITIONS",
+  intro:
+    "Please read these Terms & Conditions carefully before browsing or placing an order on GloryTone.",
+  sections: [
+    {
+      heading: "1. Acceptance of Terms",
+      body: "By accessing and using the GloryTone storefront, you agree to comply with these Terms & Conditions and all applicable laws."
+    },
+    {
+      heading: "2. Skincare Products & Patch Testing",
+      body: "GloryTone products are formulated for cosmetic skincare routines. Always perform a patch test prior to regular use and discontinue if irritation occurs."
+    },
+    {
+      heading: "3. Orders, Pricing & Availability",
+      body: "All product listings, prices, and promotional offers are subject to availability and may change without prior notice."
+    },
+    {
+      heading: "4. Shipping, Returns & Refunds",
+      body: "Shipping timelines and return eligibility follow store policy. Opened or unsealed skincare products are not eligible for return unless received damaged or incorrect."
+    },
+    {
+      heading: "5. Contact Support",
+      body: "For questions regarding these terms or your order, reach out through our Contact section."
+    }
+  ]
+};
+
+export const legalPageData = [
+  { id: "privacy", title: "Privacy Policy",
+    intro: "At Glorytone, we value your privacy. This Privacy Policy explains how we collect, use, and protect your information when you interact with our website or purchase our products.",
+    blocks: [
+      ["What We Collect", ["Your name, email address, shipping/billing address", "Contact information including phone number", "Purchase history and product preferences", "Cookies and usage data for improving our services"]],
+      ["How We Use It", ["To fulfill your orders and deliver products", "To improve our products and customer experience", "To communicate promotional offers and updates (with your consent)"]],
+      ["Data Protection", "We implement strong security measures to protect your personal data. We do not sell or share your data with third parties without your consent, except where legally required."],
+      ["Cookies", "Cookies help us analyze site traffic and personalize content. You can choose to disable cookies through your browser settings."],
+      ["Your Rights", "You can request to view, update, or delete your personal data anytime by contacting us at support@glorytone.com."]
+    ] },
+  { id: "terms", title: "Terms of Use",
+    intro: "Welcome to Glorytone. By using our website and purchasing our products, you agree to the following terms:",
+    blocks: [
+      ["Use of Website", ["You must be 18 years or older to purchase products", "Do not misuse the website or attempt unauthorized access", "All content (images, text, trademarks) is the property of Glorytone"]],
+      ["Product Information", "We strive for accuracy but do not guarantee complete error-free product descriptions or pricing. Product benefits such as \"brightening, anti-tan\" are based on user feedback and general formulation guidelines."],
+      ["Refunds & Returns", "For product returns, please contact our support team within 7 days of receipt. Returns accepted for unopened, unused products only."],
+      ["Changes to Terms", "We may update these terms at any time. Continued use of the website indicates acceptance of these changes."]
+    ] }
+];
+
+
+// GloryTone Blogs Data
+// Replace placeholder `image` URLs with your official Glorytone image paths later.
+
+export const BLOGS_DATA = {
+  banner: {
+    title: "News & Blogs",
+    breadcrumb: "HOME > BLOGS",
+    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=80"
+  },
+  categories: [
+    "All Posts",
+    "Natural Ingredients",
+    "Natural Glow",
+    "Hydration & Protection"
+  ],
+  tags: [
+    { label: "Vitamin E & C", category: "Natural Ingredients" },
+    { label: "Anti-Tanning", category: "Natural Glow" },
+    { label: "Brightening", category: "Natural Glow" },
+    { label: "Summer Skincare", category: "Hydration & Protection" },
+    { label: "Chemical-Free", category: "Natural Ingredients" }
+  ],
+  posts: [
+    {
+      id: "glow-safely-natural-ingredients",
+      title: "Glow Safely with Glorytone Face Cream: The Power of Natural Ingredients Without Harmful Chemicals",
+      category: "Natural Ingredients",
+      date: "APRIL 04, 2025",
+      shortDate: "Apr 04",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+      excerpt: "This blog post will highlight how Glorytone Face Cream uses natural ingredients to deliver radiant, healthy skin while avoiding harmful chemicals that can damage the skin.",
+      content: [
+        "Many conventional skincare creams rely on harsh bleaching agents or heavy chemicals that promise quick results but can weaken your skin barrier over time.",
+        "Glorytone Face Cream is formulated around gentle, natural ingredients—including Vitamin E and Vitamin C—to support healthy, luminous skin without harsh irritation.",
+        "Consistent daily use helps keep your skin soft, balanced, and naturally radiant while respecting your skin's long-term health."
+      ]
+    },
+    {
+      id: "natural-glow-anti-tanning-brightening",
+      title: "How to Achieve a Natural Glow with Glorytone Face Cream: Tips for Anti-Tanning and Brightening",
+      category: "Natural Glow",
+      date: "APRIL 29, 2025",
+      shortDate: "Apr 29",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80",
+      excerpt: "This post will focus on achieving a radiant, natural glow using Glorytone Face Cream, emphasizing its anti-tanning and brightening properties.",
+      content: [
+        "Sun exposure, dullness, and uneven tone can make skin look tired. A steady skincare routine with targeted brightening care helps restore a fresh, natural glow.",
+        "Glorytone Face Cream supports anti-tanning and brightening so your complexion looks clearer and more even day after day.",
+        "Pair your daily application with clean cleansing and sun protection for the best visible results."
+      ]
+    },
+    {
+      id: "summer-skincare-hydration-protection",
+      title: "Why Glorytone Face Cream is a Must-Have for Your Summer Skincare: Beat the Heat with Hydration and Protection",
+      category: "Hydration & Protection",
+      date: "MAY 04, 2025",
+      shortDate: "May 04",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+      excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+      content: [
+        "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
+        "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
+        "Keep your summer routine simple, hydrating, and consistent so your skin stays comfortable and glowing all season."
+      ]
+    },
+    {
+      id: "vitamin-e-c-daily-radiance",
+      title: "Vitamin E & C Daily Care: Nourishing Skin Against Pollution & Dullness",
+      category: "Natural Ingredients",
+      date: "MAY 12, 2025",
+      shortDate: "May 12",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
+      excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+      content: [
+        "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
+        "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
+      ]
+    },
+     {
+      id: "summer-skincare-hydration-protection",
+      title: "Why Glorytone Face Cream is a Must-Have for Your Summer Skincare: Beat the Heat with Hydration and Protection",
+      category: "Hydration & Protection",
+      date: "MAY 04, 2025",
+      shortDate: "May 04",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+      excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+      content: [
+        "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
+        "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
+        "Keep your summer routine simple, hydrating, and consistent so your skin stays comfortable and glowing all season."
+      ]
+    },
+    {
+      id: "vitamin-e-c-daily-radiance",
+      title: "Vitamin E & C Daily Care: Nourishing Skin Against Pollution & Dullness",
+      category: "Natural Ingredients",
+      date: "MAY 12, 2025",
+      shortDate: "May 12",
+      author: "GLORYTONE TEAM",
+      image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
+      excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+      content: [
+        "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
+        "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
+      ]
+    }
+  ]
 };

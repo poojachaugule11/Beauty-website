@@ -60,16 +60,26 @@ window.addEventListener("load", () => {
   reveal("#editorial .editorial-card", { scale: 0.85, y: 60 });
 
   // products: 3D flip
-  reveal("#products .pc-heading, #products .pc-subtitle", { y: 30 });
- 
-     reveal("#products .pc-card", { y: 120 },
-    { duration: 1.3, stagger: 0.2, ease: "power3.out" });
+{
+  const cards = document.querySelectorAll(
+    "#products .pc-heading, #products .pc-subtitle, #products .pc-card, " +
+    "#testimonials .reviews-header > *, #testimonials .review-card, " +
+    "#blogs h2, #blogs .card, #blogs article, .member-head > *"
+  );
 
-  reveal("#testimonials .reviews-header > *", { y: 30 });
-  reveal("#testimonials .review-card", { y: 60, rotation: 4 });
-  reveal("#blogs h2, #blogs .card, #blogs article", { x: -80 });
-  reveal(".member-head > *", { x: -80 });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
 
+  cards.forEach((card) => {
+    card.classList.add("fade-up");
+    observer.observe(card);
+  });
+}
   // hover
   document.querySelectorAll(".hero-pill, #usps .card i").forEach((el) => {
     const grow = (size) => gsap.to(el, { scale: size, duration: 0.4, overwrite: "auto" });
