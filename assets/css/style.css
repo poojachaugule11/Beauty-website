@@ -78,6 +78,8 @@ select {
   display: none !important;
 }
 
+
+
 /* ===== TAG: 03. TOPBAR ===== */
 #topbar,
 .topbar {
@@ -759,8 +761,9 @@ body .hero-pills .hero-pill .hero-pill-img {
 
 .skin-picks-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 290px));
+  justify-content: center;
+  gap: 4.5rem;
   align-items: start;
   margin-top: 1.5rem;
 }
@@ -773,9 +776,8 @@ body .hero-pills .hero-pill .hero-pill-img {
 }
 
 .skin-pick-img {
-  width: 220px;
-  max-width: 100%;
-  aspect-ratio: 2 / 3;
+  width: 100%;
+  aspect-ratio: 290 / 520;
   height: auto;
   object-fit: cover;
   border-radius: 999px;
@@ -840,8 +842,25 @@ body .hero-pills .hero-pill .hero-pill-img {
 }
 
 @media (min-width: 901px) {
-  .skin-pick-card:nth-child(2) {
-    transform: translateY(32px);
+  .skin-picks-grid {
+    padding-bottom: 72px;
+  }
+}
+
+ .skin-pick-card:nth-child(2) {
+  position: relative;
+  top: 72px;
+}
+
+@media (max-width: 900px) {
+  .skin-picks-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .skin-picks-grid {
+    grid-template-columns: minmax(0, 260px);
   }
 }
 
@@ -938,102 +957,49 @@ body .hero-pills .hero-pill .hero-pill-img {
   text-align: center;
 }
 
+#products .container,
+#products .pc-wrap {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+
 #products .pc-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  padding: 0 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
 }
 
 #products .pc-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
   background: transparent;
   border: 0;
-  outline: none;
   border-radius: 0;
-  padding: 0;
-  text-align: center;
+  outline: none;
   overflow: hidden;
+  text-align: center;
   font-family: "Urbanist", "DM Sans", sans-serif;
-  transition: none;
 }
 
 #products .pc-card:hover {
   box-shadow: none;
 }
 
-/*  */
-
-#products .pc-card {
-  min-height: 460px;
-  min-width: 350px;
-}
-
-.pk-top {
-  aspect-ratio: 3 / 4;
-  min-height: 380px;
-}
-
-
-
-#products .container,
-#products .pc-wrap {
-  max-width: 1480px;
-}
-
-#products .pc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
-  gap: 32px 32px;
-  max-width: 1280px;
-  margin-inline: auto;
-  padding-inline: 16px;
-}
-#products .pc-card {
-  width: 100%;
-  min-height: 460px;
-}
-
-#products .pk-top {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  min-height: 380px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.pk-tag {
+.pk-tag,
+.pk-finish {
   display: none;
 }
 
-.pk-best-sellers {
-  background: #6b8447;
-}
-
+.pk-best-sellers,
 .pk-new-arrivals {
   background: #6b8447;
 }
@@ -1044,6 +1010,7 @@ body .hero-pills .hero-pill .hero-pill-img {
 
 .pk-top {
   position: relative;
+  width: 100%;
   margin: 0;
   aspect-ratio: 4 / 5;
   background: #faf6f0;
@@ -1057,22 +1024,26 @@ body .hero-pills .hero-pill .hero-pill-img {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
-  outline: none;
   padding: 0;
   background: #faf6f0;
+  border: 0;
   border-radius: 0;
+  outline: none;
   overflow: hidden;
   cursor: pointer;
 }
 
-.pk-media:focus,
-.pk-media:focus-visible {
+.pk-media:focus {
   outline: none;
   box-shadow: none;
 }
 
-/* Starting la product image lapavlele */
+.pk-media:focus-visible {
+  outline: 2px solid #586e38;
+  outline-offset: -2px;
+}
+
+/* Product image nehmi distil */
 #products .pk-media img {
   position: absolute;
   inset: 0;
@@ -1081,12 +1052,6 @@ body .hero-pills .hero-pill .hero-pill-img {
   margin: 0;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-/* Hover kelyavar product image diste */
-#products .pc-card:hover .pk-media img.pk-front {
   opacity: 1;
 }
 
@@ -1095,7 +1060,6 @@ body .hero-pills .hero-pill .hero-pill-img {
   display: none !important;
 }
 
-/* Hover var right side ne yenare like button */
 .pk-heart {
   position: absolute;
   top: 12px;
@@ -1103,14 +1067,14 @@ body .hero-pills .hero-pill .hero-pill-img {
   z-index: 3;
   width: 34px;
   height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 50%;
   background: #6b8447;
   color: #ffffff;
   font-size: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   opacity: 0;
   transform: translateX(12px);
@@ -1123,21 +1087,18 @@ body .hero-pills .hero-pill .hero-pill-img {
   transform: translateX(0);
 }
 
-.pk-heart:hover {
+.pk-heart:hover,
+.pk-cart:hover {
   background: #586e38;
 }
 
-.pk-finish {
-  display: none;
-}
-
 #products .pc-card h3 {
+  margin: 16px 0 4px;
   font-family: "Urbanist", "DM Sans", sans-serif;
   font-size: 0.94rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.01em;
-  margin: 16px 0 4px;
   color: #1c1816;
 }
 
@@ -1149,28 +1110,27 @@ body .hero-pills .hero-pill .hero-pill-img {
 }
 
 .pk-price {
-  font-family: "Urbanist", "DM Sans", sans-serif;
-  font-weight: 500;
-  font-size: 0.86rem;
-  line-height: 1.35;
-  color: #5c534c;
   margin: 0 0 8px;
   padding-top: 0;
+  font-family: "Urbanist", "DM Sans", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #5c534c;
 }
 
 .pk-price small {
   display: none;
 }
 
-/* Hover var khalun yenare quick cart button */
 .pk-cart {
   position: absolute;
   left: 50%;
   bottom: 70px;
   z-index: 3;
+  padding: 9px 22px;
   border: 0;
   border-radius: 999px;
-  padding: 9px 22px;
   background: #6b8447;
   color: #ffffff;
   font-family: "Urbanist", "DM Sans", sans-serif;
@@ -1190,23 +1150,19 @@ body .hero-pills .hero-pill .hero-pill-img {
   transform: translate(-50%, 0);
 }
 
-.pk-cart:hover {
-  background: #586e38;
-}
-
-/* Mobile & Tablet Responsive */
+/* Tablet */
 @media (max-width: 991px) {
   #products .pc-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
   }
 }
 
+/* Mobile */
 @media (max-width: 575px) {
   #products .pc-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 0.85rem;
-    padding: 0 0.75rem;
+    padding-inline: 0.75rem;
   }
 
   .pk-heart {
@@ -1218,15 +1174,15 @@ body .hero-pills .hero-pill .hero-pill-img {
   }
 
   .pk-cart {
-    bottom: 10px;
+    bottom: 70px;
     padding: 7px 14px;
     font-size: 0.65rem;
     letter-spacing: 0.08em;
   }
 
   #products .pc-card h3 {
-    font-size: 0.86rem;
     margin-top: 9px;
+    font-size: 0.86rem;
   }
 
   .pk-price {
@@ -1234,27 +1190,24 @@ body .hero-pills .hero-pill .hero-pill-img {
   }
 }
 
+/* Touch screen var hover nasto */
 @media (hover: none) {
-  #products .pk-media img.pk-front {
-    opacity: 1;
-  }
-
   .pk-heart {
     opacity: 1;
     transform: translateX(0);
   }
 
-  .pk-cart {
+  #products .pc-card .pk-cart {
     opacity: 1;
     transform: translateX(-50%);
   }
 }
 
 #collections .collection-price {
+  margin: 6px 0 10px;
   font-size: 16px;
   font-weight: 600;
   color: #1b1918;
-  margin: 6px 0 10px;
 }
 
 #collections .collectionT {
@@ -1266,6 +1219,34 @@ body .hero-pills .hero-pill .hero-pill-img {
 #collections .collectionT[data-category-id="face-wash"] {
   margin-inline: auto;
   text-align: center;
+}
+
+#products .pc-grid {
+  width: min(1360px, 100vw - 48px);
+  max-width: none;
+  margin-left: calc(50% - min(680px, 50vw - 24px));
+  margin-right: 0;
+}
+
+#products .pk-top {
+  aspect-ratio: 3 / 4;
+}
+
+/* Starting la image lapleli, hover kelyavar diste */
+#products .pk-media img {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#products .pc-card:hover .pk-media img.pk-front {
+  opacity: 1;
+}
+
+/* Mobile/touch var hover nasto, mhanun image nehmi distil */
+@media (hover: none) {
+  #products .pk-media img.pk-front {
+    opacity: 1;
+  }
 }
 /* ===== TAG: 11. PROMO BANNER ===== */
 #promo {
@@ -4230,3 +4211,197 @@ a[href*="whatsapp"] {
   box-shadow: none;
   border-color: transparent;
 }
+
+
+/* video testimonials */
+.vt { width: 100vw; margin-left: calc(50% - 40vw); padding: 16px 0 0; text-align: center; }
+body { overflow-x: clip; }
+#videoTestimonials h2 { display: none; }
+
+.vt-track {
+  display: flex;
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 16px 24px 32px;
+}
+
+.vt-card {
+  flex: 0 0 240px;
+  height: 426px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  background: #000;
+  outline: 1px solid #c6a56b;
+  outline-offset: 6px;
+  box-shadow: 0 18px 40px rgba(60, 40, 20, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vt-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 52px rgba(60, 40, 20, 0.26);
+}
+
+/* Instagram cha header, footer ani kale side bars lapvto */
+#videoTestimonials .vt-card iframe.instagram-media {
+  width: 340px !important;
+  min-width: 340px !important;
+  max-width: none !important;
+  margin: -54px 0 0 -50px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.vt-nav { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+
+.vt-nav button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c6a56b;
+  border-radius: 50%;
+  background: transparent;
+  color: #1c1816;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.vt-track {
+  scrollbar-width: none;
+}
+
+.vt-track::-webkit-scrollbar {
+  display: none;
+}
+
+
+#videoTestimonials {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+}
+
+#videoTestimonials {
+  width: min(1352px, 100vw - 48px);
+  max-width: none;
+  margin-left: calc(50% - min(676px, 50vw - 24px));
+  margin-right: 0;
+}
+
+#videoTestimonials .vt-track {
+  padding-inline: 12px;
+  scroll-padding-inline: 12px;
+}
+
+
+/* banner */
+.gb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 560px; /* Reference sarkhi mothi height */
+  padding: 60px 20px 60px 41%;
+  background-color: #efe5dc; /* Reference sarkha warm beige base */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-blend-mode: normal;
+  font-family: "Urbanist", "DM Sans", sans-serif;
+  color: #1c1816;
+  overflow: hidden;
+}
+
+/* Image var halka fade ani text vachayla clear contrast */
+.gb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(239, 229, 220, 0.15) 0%,
+    rgba(239, 229, 220, 0.45) 45%,
+    rgba(239, 229, 220, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.gb-text {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  text-align: left;
+}
+
+.gb-text span {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4f4640;
+}
+
+.gb-text h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1c1816;
+  text-align: left;
+}
+
+.gb .gb-text p {
+  max-width: 470px;
+  margin: 0 0 28px !important;
+  padding: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #3a322d;
+  text-align: left !important;
+}
+
+.gb-text a {
+  display: inline-block;
+  padding: 13px 42px;
+  border-radius: 999px;
+  background: #6b8447;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gb-text a:hover {
+  background: #586e38;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .gb {
+    min-height: 440px;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+
+  .gb::before {
+    background: rgba(239, 229, 220, 0.75);
+  }
+
+  .gb-text,
+  .gb-text h2 {
+    text-align: center;
+  }
+
+  .gb .gb-text p {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+}
+
+.gb .gb-text ul { display: flex; flex-wrap: wrap; gap: 44px; margin: 0 0 32px; padding: 0; list-style: none; }
+.gb .gb-text li { margin: 0; font-weight: 600; }
+.gb .gb-text strong { display: block; font-size: 2.3rem; line-height: 1.2; }

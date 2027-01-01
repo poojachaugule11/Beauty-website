@@ -275,8 +275,9 @@ document.addEventListener(
 );
 
 // Show login popup on website load ONLY if user is not logged in (after 3 minutes, max 2 times)
-const LOGIN_POPUP_DELAY_MS = 3 * 60 * 1000; // 3 minutes (testing sathi 3000 karu shakata)
-const MAX_AUTO_POPUPS = 2; // 2 vela dakhvayche
+const FIRST_POPUP_DELAY_MS = 60 * 1000;      // 1 minute (test sathi 3000 karu shakata)
+const SECOND_POPUP_GAP_MS = 3 * 60 * 1000;   // 1st nantar 3 minutes
+const MAX_AUTO_POPUPS = 2;
 const AUTO_POPUP_COUNT_KEY = "gt-auto-popup-count";
 let autoPopupTimers = [];
 
@@ -301,30 +302,51 @@ function clearAutoPopupTimers() {
   autoPopupTimers = [];
 }
 
-function autoLoginPopupOnLoad() {
+function triggerScheduledPopup() {
+  if (isUserLoggedIn()) {
+    clearAutoPopupTimers();
+    return;
+  }
+  if (getAutoPopupCount() >= MAX_AUTO_POPUPS) return;
+  if (document.querySelector(".lp")) return;
+
+  incrementAutoPopupCount();
+  openLoginPopup({ forceForm: true });
+}
+
+function scheduleAutoLoginPopups() {
   clearAutoPopupTimers();
   if (isUserLoggedIn()) return;
 
   const alreadyShown = getAutoPopupCount();
-  const remainingShows = Math.max(0, MAX_AUTO_POPUPS - alreadyShown);
+  if (alreadyShown >= MAX_AUTO_POPUPS) return;
 
-  for (let i = 1; i <= remainingShows; i++) {
-    const timerId = setTimeout(() => {
-      if (isUserLoggedIn()) {
-        clearAutoPopupTimers();
-        return;
-      }
-      if (document.querySelector(".lp")) return;
-      incrementAutoPopupCount();
-      openLoginPopup({ forceForm: true });
-    }, LOGIN_POPUP_DELAY_MS * i);
+  // 1st popup (1 min nantar)
+  if (alreadyShown === 0) {
+    const t1 = setTimeout(() => {
+      triggerScheduledPopup();
 
-    autoPopupTimers.push(timerId);
+      // 2nd popup (1st nantar 3 min nantar)
+      const t2 = setTimeout(() => {
+        triggerScheduledPopup();
+      }, SECOND_POPUP_GAP_MS);
+
+      autoPopupTimers.push(t2);
+    }, FIRST_POPUP_DELAY_MS);
+
+    autoPopupTimers.push(t1);
+  } else if (alreadyShown === 1) {
+    // Jar page reload zala ani 1 vela adhi dakhavla asel, tar 2nd sathi 3 min timer
+    const t2 = setTimeout(() => {
+      triggerScheduledPopup();
+    }, SECOND_POPUP_GAP_MS);
+
+    autoPopupTimers.push(t2);
   }
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", autoLoginPopupOnLoad, { once: true });
+  document.addEventListener("DOMContentLoaded", scheduleAutoLoginPopups, { once: true });
 } else {
-  autoLoginPopupOnLoad();
+  scheduleAutoLoginPopups();
 }

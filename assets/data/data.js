@@ -450,21 +450,21 @@ export const skinTypeSelector = {
           step: "Face Wash",
           name: "Clarifying Gel Cleanser",
           note: "Helps clear excess sebum without stripping.",
-          image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=80",
+          image: "assets/img/facetype1.jpg",
           href: "#face-wash"
         },
         {
           step: "Serum",
           name: "Balancing Niacinamide Drops",
           note: "Refines shine and supports uneven texture.",
-          image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+          image: "assets/img/facetype3.jpg",
           href: "#serums"
         },
         {
           step: "Moisturizer",
           name: "Oil-Free Aqua Gel Cream",
           note: "Lightweight hydration with a matte finish.",
-          image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=80",
+          image: "assets/img/facetype4.jpg",
           href: "#moisturizers"
         }
       ]
@@ -865,26 +865,83 @@ export const termsPageData = {
   ]
 };
 
-export const legalPageData = [
-  { id: "privacy", title: "Privacy Policy",
-    intro: "At Glorytone, we value your privacy. This Privacy Policy explains how we collect, use, and protect your information when you interact with our website or purchase our products.",
-    blocks: [
-      ["What We Collect", ["Your name, email address, shipping/billing address", "Contact information including phone number", "Purchase history and product preferences", "Cookies and usage data for improving our services"]],
-      ["How We Use It", ["To fulfill your orders and deliver products", "To improve our products and customer experience", "To communicate promotional offers and updates (with your consent)"]],
-      ["Data Protection", "We implement strong security measures to protect your personal data. We do not sell or share your data with third parties without your consent, except where legally required."],
-      ["Cookies", "Cookies help us analyze site traffic and personalize content. You can choose to disable cookies through your browser settings."],
-      ["Your Rights", "You can request to view, update, or delete your personal data anytime by contacting us at support@glorytone.com."]
-    ] },
-  { id: "terms", title: "Terms of Use",
-    intro: "Welcome to Glorytone. By using our website and purchasing our products, you agree to the following terms:",
-    blocks: [
-      ["Use of Website", ["You must be 18 years or older to purchase products", "Do not misuse the website or attempt unauthorized access", "All content (images, text, trademarks) is the property of Glorytone"]],
-      ["Product Information", "We strive for accuracy but do not guarantee complete error-free product descriptions or pricing. Product benefits such as \"brightening, anti-tan\" are based on user feedback and general formulation guidelines."],
-      ["Refunds & Returns", "For product returns, please contact our support team within 7 days of receipt. Returns accepted for unopened, unused products only."],
-      ["Changes to Terms", "We may update these terms at any time. Continued use of the website indicates acceptance of these changes."]
-    ] }
-];
+export const privacyPolicyData = {
+  pageTitle: "Privacy Policy | GloryTone",
+  heading: "Privacy Policy",
+  intro:
+    "At Glorytone, we value your privacy. This Privacy Policy explains how we collect, use, and protect your information when you interact with our website or purchase our products.",
+  sections: [
+    {
+      title: "What We Collect",
+      items: [
+        "Your name, email address, shipping/billing address",
+        "Contact information including phone number",
+        "Purchase history and product preferences",
+        "Cookies and usage data for improving our services"
+      ]
+    },
+    {
+      title: "How We Use It",
+      items: [
+        "To fulfill your orders and deliver products",
+        "To improve our products and customer experience",
+        "To communicate promotional offers and updates (with your consent)"
+      ]
+    },
+    {
+      title: "Data Protection",
+      body:
+        "We implement strong security measures to protect your personal data. We do not sell or share your data with third parties without your consent, except where legally required."
+    },
+    {
+      title: "Cookies",
+      body:
+        "Cookies help us analyze site traffic and personalize content. You can choose to disable cookies through your browser settings."
+    },
+    {
+      title: "Your Rights",
+      body:
+        "You can request to view, update, or delete your personal data anytime by contacting us at support@glorytone.com."
+    }
+  ]
+};
 
+export const termsAndConditionsData = {
+  pageTitle: "Terms & Conditions | GloryTone",
+  heading: "Terms & Conditions",
+  intro:
+    "Please read these Terms & Conditions carefully before accessing or purchasing from GloryTone.",
+  sections: [
+    {
+      title: "Acceptance of Terms",
+      body:
+        "By accessing and using the GloryTone website and storefront, you agree to comply with these Terms & Conditions and all applicable laws."
+    },
+    {
+      title: "Skincare & Cosmetic Use",
+      body:
+        "GloryTone products are meant for external cosmetic use only. Always perform a patch test before regular application and discontinue use if irritation occurs."
+    },
+    {
+      title: "Orders, Pricing & Availability",
+      items: [
+        "Product availability, shade options, and prices may change without prior notice",
+        "Orders are subject to confirmation and stock availability",
+        "Promotional offers apply only during valid periods"
+      ]
+    },
+    {
+      title: "Shipping, Returns & Refunds",
+      body:
+        "Delivery timelines depend on location and courier service. For safety and hygiene reasons, opened or unsealed skincare products cannot be returned unless damaged or incorrect on arrival."
+    },
+    {
+      title: "Contact & Support",
+      body:
+        "For questions about orders or these terms, contact us at support@glorytone.com."
+    }
+  ]
+};
 
 // GloryTone Blogs Data
 // Replace placeholder `image` URLs with your official Glorytone image paths later.
@@ -1013,4 +1070,110 @@ export const contactPageData = {
 };
 
 
+export const legalPageData = [
+  {
+    id: "privacy",
+    title: "Privacy Policy",
+    intro:
+      "At Glorytone, we value your privacy. This Privacy Policy explains how we collect, use, and protect your information when you interact with our website or purchase our products.",
+    blocks: [
+      [
+        "What We Collect",
+        [
+          "Your name, email address, shipping/billing address",
+          "Contact information including phone number",
+          "Purchase history and product preferences",
+          "Cookies and usage data for improving our services"
+        ]
+      ],
+      [
+        "How We Use It",
+        [
+          "To fulfill your orders and deliver products",
+          "To improve our products and customer experience",
+          "To communicate promotional offers and updates (with your consent)"
+        ]
+      ],
+      [
+        "Data Protection",
+        "We implement strong security measures to protect your personal data. We do not sell or share your data with third parties without your consent, except where legally required."
+      ],
+      [
+        "Cookies",
+        "Cookies help us analyze site traffic and personalize content. You can choose to disable cookies through your browser settings."
+      ],
+      [
+        "Your Rights",
+        "You can request to view, update, or delete your personal data anytime by contacting us at support@glorytone.com."
+      ]
+    ]
+  },
+  {
+    id: "terms",
+    title: "Terms of Use",
+   intro:
+      "Welcome to Glorytone. By using our website and purchasing our products, you agree to the following terms:",
+    blocks: [
+      [
+        "Use of Website",
+        [
+          "You must be 18 years or older to purchase products",
+          "Do not misuse the website or attempt unauthorized access",
+          "All content (images, text, trademarks) is the property of Glorytone"
+        ]
+      ],
+      [
+        "Product Information",
+        "We strive for accuracy but do not guarantee complete error-free product descriptions or pricing. Product benefits such as \"brightening, anti-tan\" are based on user feedback and general formulation guidelines."
+      ],
+      [
+        "Skincare Patch Testing",
+        "Glorytone products are formulated for external cosmetic use. Always perform a patch test before regular use and discontinue immediately if irritation or sensitivity occurs."
+      ],
+      [
+        "Refunds & Returns",
+        "For product returns, please contact our support team within 7 days of receipt. Returns accepted for unopened, unused products only."
+      ],
+      [
+        "Changes to Terms",
+        "We may update these terms at any time. Continued use of the website indicates acceptance of these changes."
+      ],
+      [
+        "Contact Us",
+        "If you have any questions about these Terms of Use or your order, please reach out to us at support@glorytone.com."
+      ]
+    ]
+  }
+];
 
+
+// data.js chya shevti add kara
+export const videoTestimonialData = {
+  title: "What Our Community Thinks",
+  reels: [
+    "https://www.instagram.com/reel/DgsJi5kqiK7/",
+    "https://www.instagram.com/reel/DgkkME0KTC8/?bqrl=MWt5NGY3ZGttN3lhMA==",
+    "https://www.instagram.com/reel/DgctaRENBns/?evlk=NTN2MjZ3dWhldWMy",
+      "https://www.instagram.com/reel/DgAapPyNpmy/?dmpr=cGF3aGxjYWNuMmUz",
+      "https://www.instagram.com/reel/DfuM60ySwJ4/?evlk=MXZvY3ZnYWd2ejlyMQ==",
+      "https://www.instagram.com/reel/DgkkME0KTC8/?bqrl=MWt5NGY3ZGttN3lhMA==",
+      "https://www.instagram.com/reel/DgkkME0KTC8/?bqrl=MWt5NGY3ZGttN3lhMA=="
+    // baaki 6-7 links ithe taka
+  ]
+};
+
+
+// banner
+export const gloryBannerData = {
+  image: "assets/img/banner.jpg",
+  eyebrow: "Picked for you",
+  title: "Don't Miss These Exclusive Beauty Products",
+  text: "Gentle skincare made for your everyday routine.",
+     stats: [
+    { value: "4.40", label: "1500 Ratings" },
+    { value: "25 K", label: "Clients Satisfied" },
+    { value: "30+", label: "Enquiries Daily" }
+  ],
+  buttonText: "Shop now",
+  buttonLink: "#products"
+};

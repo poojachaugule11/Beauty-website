@@ -19,8 +19,12 @@ import {
   reviewsData,
   aboutPageData,
   termsPageData,
-  legalPageData
+  legalPageData,
+  videoTestimonialData,
+  gloryBannerData
 } from "../data/data.js";
+  
+
 
 const GT_PROFILE_ICON_SVG =
   typeof window.GT_PROFILE_ICON_SVG === "string"
@@ -42,19 +46,8 @@ function renderHero() {
       <div class="hero-content">
         ${heroData.eyebrow ? `<p class="hero-eyebrow">${heroData.eyebrow}</p>` : ""}
         <h1 class="hero-headline">${heroData.headline}</h1>
-        ${heroData.subtext ? `<p class="hero-subtext">${heroData.subtext}</p>` : ""}
-        <div class="hero-actions">
-          ${
-            heroData.primaryCta
-              ? `<a href="${heroData.primaryCta.href}" class="btn">${heroData.primaryCta.label}</a>`
-              : ""
-          }
-          ${
-            heroData.secondaryCta
-              ? `<a href="${heroData.secondaryCta.href}" class="btn btn-outline">${heroData.secondaryCta.label}</a>`
-              : ""
-          }
-        </div>
+       
+       
       </div>
 
       ${
@@ -924,10 +917,15 @@ function renderTermsPage() {
       .join("");
   }
 }
-
 function renderLegalPage() {
   const el = document.getElementById("legalPage");
-  if (!el || typeof legalPageData === "undefined" || !Array.isArray(legalPageData)) return;
+  if (!el || !Array.isArray(legalPageData)) return;
+
+  const targetId = el.dataset.legalId;
+  const pageItem = legalPageData.find((item) => item.id === targetId);
+  if (!pageItem) return;
+
+  document.title = `${pageItem.title} | GloryTone`;
 
   const block = ([heading, body]) =>
     `<h3>${heading}</h3>` +
@@ -936,24 +934,19 @@ function renderLegalPage() {
       : `<p>${body}</p>`);
 
   el.innerHTML = `
-    <div class="lg-head"><h1>Glorytone – Privacy Policy &amp; Terms of Use</h1></div>
-    <nav class="lg-nav"><a href="#privacy">Privacy Policy</a> <a href="#terms">Terms of Use</a></nav>
-    ${legalPageData
-      .map(
-        (s) => `
-      <section class="lg-card" id="${s.id}">
-        <h2>${s.title}</h2>
-        <p>${s.intro}</p>
-        ${s.blocks.map(block).join("")}
-      </section>`
-      )
-      .join("")}
+    <div class="lg-head"><h1>Glorytone – ${pageItem.title}</h1></div>
+    <nav class="lg-nav">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-use.html">Terms of Use</a>
+    </nav>
+    <div class="lg-card" id="legal-${pageItem.id}">
+      <h2>${pageItem.title}</h2>
+      <p>${pageItem.intro}</p>
+      ${pageItem.blocks.map(block).join("")}
+    </div>
     <div class="lg-foot">
       <p>© ${new Date().getFullYear()} <strong>Glorytone Bodycare</strong>. All rights reserved. | <a href="index.html">Home</a></p>
-      <p>Glow with confidence – powered by nature &amp; science.</p>
     </div>`;
-
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
 // =========================================
@@ -1376,27 +1369,64 @@ if (document.readyState === "loading") {
   initContactPage();
 }
 
-// video
-function renderVideoTestimonials(items = []) {
-  const container = document.getElementById("videoTestimonialsGrid");
-  if (!container) return;
 
-  container.innerHTML = items.map((item) => `
-    <div class="gt-video-card">
-      <blockquote
-        class="instagram-media"
-        data-instgrm-captioned
-        data-instgrm-permalink="${item.permalink}"
-        data-instgrm-version="14"
-      >
-        <p>
-          <a href="${item.permalink}" target="_blank" rel="noopener noreferrer">
-            ${item.caption}
-          </a>
-        </p>
-      </blockquote>
+
+
+// videoTestimonialData top chya data.js import madhe add kara.
+
+function renderVideoTestimonials() {
+  const el = document.getElementById("videoTestimonials");
+  if (!el) return;
+
+  const { title, reels } = videoTestimonialData;
+
+  el.innerHTML = `
+    <h2>${title}</h2>
+    <div class="vt-track">
+      ${reels.map((url) => `
+        <div class="vt-card">
+          <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
+            <a href="${url}" target="_blank" rel="noopener">View this video on Instagram</a>
+          </blockquote>
+        </div>`).join("")}
     </div>
-  `).join("");
+    <div class="vt-nav">
+      <button type="button" data-dir="-1" aria-label="Previous videos">&#8249;</button>
+      <button type="button" data-dir="1" aria-label="Next videos">&#8250;</button>
+    </div>`;
 
-  loadInstagramEmbeds();
+  const track = el.querySelector(".vt-track");
+  el.querySelectorAll(".vt-nav button").forEach((button) => {
+    button.addEventListener("click", () => {
+      track.scrollBy({ left: Number(button.dataset.dir) * 272, behavior: "smooth" });
+    });
+  });
+
+  const script = document.createElement("script");
+  script.src = "https://www.instagram.com/embed.js";
+  script.async = true;
+  document.body.appendChild(script);
 }
+
+renderVideoTestimonials();
+
+
+
+// 2) script.js madhla juna renderGloryBanner kadhun ha taka
+function renderGloryBanner() {
+  const el = document.getElementById("gloryBanner");
+  if (!el) return;
+  const d = gloryBannerData;
+
+  el.style.backgroundImage = `url("${d.image}")`;
+  el.innerHTML = `
+    <div class="gb-text">
+      <span>${d.eyebrow}</span>
+      <h2>${d.title}</h2>
+      <p>${d.text}</p>
+            <ul>${d.stats.map((s) => `<li><strong>${s.value}</strong>${s.label}</li>`).join("")}</ul>
+      <a href="${d.buttonLink}">${d.buttonText}</a>
+    </div>`;
+}
+
+renderGloryBanner();
