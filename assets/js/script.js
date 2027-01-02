@@ -23,8 +23,6 @@ import {
   videoTestimonialData,
   gloryBannerData
 } from "../data/data.js";
-  
-
 
 const GT_PROFILE_ICON_SVG =
   typeof window.GT_PROFILE_ICON_SVG === "string"
@@ -46,8 +44,6 @@ function renderHero() {
       <div class="hero-content">
         ${heroData.eyebrow ? `<p class="hero-eyebrow">${heroData.eyebrow}</p>` : ""}
         <h1 class="hero-headline">${heroData.headline}</h1>
-       
-       
       </div>
 
       ${
@@ -157,7 +153,6 @@ function renderSkinTypePicker() {
         ${skinTypeSelector.eyebrow ? `<p class="skin-picker-eyebrow">${skinTypeSelector.eyebrow}</p>` : ""}
         <h2 class="skin-picker-title">${skinTypeSelector.title}</h2>
         ${skinTypeSelector.subtext ? `<p class="skin-picker-subtext">${skinTypeSelector.subtext}</p>` : ""}
-   
       </div>
       <div id="skinPicksContainer">
         ${renderPicksMarkup(getActiveType())}
@@ -282,11 +277,11 @@ function renderRemainingSections() {
 
     prodEl.addEventListener("click", (e) => {
       const media = e.target.closest(".pk-media");
-     if (media) {
-  const id = media.closest(".pc-card").querySelector(".pk-cart").dataset.id;
-  window.location.href = `product-details.html?id=${id}`;
-  return;
-}
+      if (media) {
+        const id = media.closest(".pc-card").querySelector(".pk-cart").dataset.id;
+        window.location.href = `product-details.html?id=${id}`;
+        return;
+      }
 
       const btn = e.target.closest(".pk-heart, .pk-cart");
       if (!btn) return;
@@ -581,13 +576,14 @@ function renderSiteFooter() {
       <p class="ft-small">Follow us <a href="${d.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/img/instagram.png" alt="Instagram" class="ft-insta"></a></p>
       <h2 class="ft-title">Instagram</h2>
       <div class="ig-grid">
-        ${(d.photos || []).map((p) => `
-          <div class="ig-box">
-            <blockquote class="instagram-media" data-instgrm-permalink="${p.link}" data-instgrm-version="14">
-              <a href="${p.link}" target="_blank" rel="noopener">View on Instagram</a>
-            </blockquote>
-          </div>`).join("")}
-      </div>
+  ${(d.photos || []).map((p) => `
+    <div class="ig-box">
+      <a href="${d.instagram}" target="_blank" rel="noopener">
+        <img src="assets/img/${p.image}" alt="GloryTone on Instagram"
+             style="width:100%; height:100%; aspect-ratio:4/5; object-fit:cover; display:block;">
+      </a>
+    </div>`).join("")}
+</div>
       <div class="ft-cols" style="margin-top: 64px !important;">
         <div>
           <h3>${d.brand}</h3>
@@ -614,9 +610,9 @@ function renderSiteFooter() {
       </div>
     </div>`;
 
-  // Instagram script aadhich load zala asel tar posts process kara
   window.instgrm?.Embeds.process();
 }
+
 function createStarSvg() {
   return `
     <svg class="star-icon" viewBox="0 0 20 20" aria-hidden="true">
@@ -893,6 +889,7 @@ function renderTermsPage() {
       .join("");
   }
 }
+
 function renderLegalPage() {
   const el = document.getElementById("legalPage");
   if (!el || !Array.isArray(legalPageData)) return;
@@ -926,7 +923,7 @@ function renderLegalPage() {
 }
 
 // =========================================
-// Blogs View + Filters + Pagination + Modal
+// Blogs View + Filters + Pagination + Detail Link
 // =========================================
 const APP_PAGE_HASHES = new Set(["#about", "#faq", "#contact"]);
 let activeBlogCategory = "All Posts";
@@ -1034,7 +1031,7 @@ export function renderBlogsSection() {
               <button type="button" class="gt-recent-item" data-post-id="${post.id}">
                 <img src="${post.image}" alt="${post.title}" class="gt-recent-thumb" loading="lazy">
                 <div class="gt-recent-meta">
-                  <span class="gt-recent-date">${post.shortDate || post.date || ""}</span>
+                  <span class="gt-recent-date">${post.shortDate || post.date || post.publishedDate || ""}</span>
                   <h4 class="gt-recent-title">${post.title}</h4>
                 </div>
               </button>`
@@ -1062,7 +1059,7 @@ export function renderBlogsSection() {
               <div class="gt-blog-thumb-wrap" data-post-id="${post.id}">
                 <img src="${post.image}" alt="${post.title}" class="gt-blog-thumb" loading="lazy">
               </div>
-              <div class="gt-blog-meta">${post.date || ""} &nbsp;|&nbsp; ${(post.category || "").toUpperCase()}</div>
+              <div class="gt-blog-meta">${post.date || post.publishedDate || ""} &nbsp;|&nbsp; ${(post.category || "").toUpperCase()}</div>
               <h2 class="gt-blog-title" data-post-id="${post.id}">${post.title}</h2>
               <p class="gt-blog-excerpt">${post.excerpt || ""}</p>
               <button type="button" class="gt-blog-readmore" data-post-id="${post.id}">Read more</button>
@@ -1071,7 +1068,7 @@ export function renderBlogsSection() {
             .join("")}
         </div>
 
-<nav class="gt-blog-pagination" aria-label="Blog pagination">
+        <nav class="gt-blog-pagination" aria-label="Blog pagination">
           ${Array.from({ length: totalPages }, (_, idx) => idx + 1)
             .map(
               (pageNum) => `
@@ -1104,7 +1101,7 @@ export function renderBlogsSection() {
 
   blogsContainer.querySelectorAll("[data-page]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      currentBlogPage = Number(btn.getAttribute("data-page"));
+      currentBlogPage = Number(btn.getAttribute("data-page")) || 1;
       renderBlogsSection();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -1133,41 +1130,13 @@ export function renderBlogsSection() {
   });
 
   blogsContainer.querySelectorAll("[data-post-id]").forEach((el) => {
+    el.style.cursor = "pointer";
     el.addEventListener("click", () => {
-      const id = el.getAttribute("data-post-id");
-      const post = allPosts.find((item) => String(item.id) === String(id));
-      const modal = document.getElementById("blogReaderModal");
-      const modalContent = document.getElementById("blogModalContent");
-      if (!post || !modal || !modalContent) return;
-
-      const paras = Array.isArray(post.content) ? post.content : post.excerpt ? [post.excerpt] : [];
-      modalContent.innerHTML = `
-        <img src="${post.image}" alt="${post.title}" class="gt-blog-modal-img">
-        <div class="gt-blog-meta">${post.date || ""} &nbsp;|&nbsp; ${(post.category || "").toUpperCase()}</div>
-        <h2 class="gt-blog-modal-title">${post.title}</h2>
-        <div class="gt-blog-modal-body">${paras.map((p) => `<p>${p}</p>`).join("")}</div>
-      `;
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      const postId = el.getAttribute("data-post-id");
+      if (!postId) return;
+      window.location.href = `blog-details.html?id=${encodeURIComponent(postId)}`;
     });
   });
-
-  blogsContainer.querySelectorAll("[data-page]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentBlogPage = Number(btn.getAttribute("data-page")) || 1;
-      renderBlogsSection();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-}
-
-function closeBlogModal() {
-  const modal = document.getElementById("blogReaderModal");
-  if (!modal) return;
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
 }
 
 function setActiveView(viewName, scrollTarget = null, smooth = true) {
@@ -1274,15 +1243,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("hashchange", syncRouteFromHash);
   window.addEventListener("popstate", syncRouteFromHash);
-
-  document.getElementById("closeBlogModalBtn")?.addEventListener("click", closeBlogModal);
-  document.getElementById("closeBlogModalBackdrop")?.addEventListener("click", closeBlogModal);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeBlogModal();
-  });
 });
-
-
 
 // contact
 import { contactPageData } from "../data/data.js";
@@ -1345,11 +1306,6 @@ if (document.readyState === "loading") {
   initContactPage();
 }
 
-
-
-
-
-
 function renderVideoTestimonials() {
   const { title, reels } = videoTestimonialData;
   const boxes = document.querySelectorAll("#videoTestimonials, #aboutVideoTestimonials");
@@ -1386,9 +1342,6 @@ function renderVideoTestimonials() {
 
 renderVideoTestimonials();
 
-
-
-// 2) script.js madhla juna renderGloryBanner kadhun ha taka
 function renderGloryBanner() {
   const el = document.getElementById("gloryBanner");
   if (!el) return;
@@ -1400,15 +1353,9 @@ function renderGloryBanner() {
       <span>${d.eyebrow}</span>
       <h2>${d.title}</h2>
       <p>${d.text}</p>
-            <ul>${d.stats.map((s) => `<li><strong>${s.value}</strong>${s.label}</li>`).join("")}</ul>
+      <ul>${d.stats.map((s) => `<li><strong>${s.value}</strong>${s.label}</li>`).join("")}</ul>
       <a href="${d.buttonLink}">${d.buttonText}</a>
     </div>`;
 }
 
 renderGloryBanner();
-
-
-
-
-
-

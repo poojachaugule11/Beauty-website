@@ -75,7 +75,7 @@ export const categories = [
   {
     id: "serums",
     title: "Targeted Serums",
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+    image: "assets/img/cream2.jpg"
   },
   {
     id: "moisturizers",
@@ -260,26 +260,34 @@ export const products = [
       { label: "300 ml (Value)", price: "₹899", inStock: false }
     ]
   },
-  {
+   {
     id: "prod-silk-veil-foundation",
-    title: "Silk Veil Serum Foundation",
-    category: "foundation",
-    tags: ["trends", "new-arrivals", "luxury", "best-sellers"],
+    tagline: "Deep Cleansing",
+    title: "Green Apple Face Wash",
+    subtitle: "Deep Cleansing For Clean, Fresh & Glowing Skin",
+    highlights: "Removes dirt, excess oil & impurities for healthy looking skin",
+    benefits: [
+      "Gentle Daily Cleanser For All Skin Types",
+      "Refreshes & Hydrates Skin With Vitamin C & A",
+      "Herbal & Modern Science Formula For Fresh Glow"
+    ],
+    rating: 4.5,
+    reviewsCount: 900,
+    type: "Face Wash",
+    description: "Deep cleansing green apple face wash with Vitamin C & A for clean, fresh, and glowing skin.",
+    tags: ["new-arrivals"],
     image: "assets/img/facewash-1.jpg",
-    image2:"assets/img/facewash-2.png",
-    description: "Medium-buildable liquid foundation infused with squalane for a smooth, natural-skin finish.",
+    image2: "assets/img/facewash-2.png",
+    sizes: [
+      { label: "100 ml", price: "₹ 279.00", mrp: "₹ 310.00", discount: "25% off" }
+    ],
     details: {
       skinTypes: ["All Skin Types"],
-      keyIngredients: ["Plant Squalane", "Niacinamide", "Vitamin E"],
-      howToUse: "Shake well and blend outward with a damp sponge, brush, or clean fingertips.",
-      finish: "Natural satin",
-      shadesNote: "Available in Light, Medium, Medium-Deep, and Deep undertones"
-    },
-    sizes: [
-      { label: "10 ml (Mini)", price: "₹399", inStock: true },
-      { label: "30 ml (Full Size)", price: "₹1,199", inStock: true }
-    ]
+      finish: "Clean, Fresh Glow",
+      keyIngredients: ["Green Apple", "Vitamin C", "Vitamin A"]
+    }
   },
+
   {
     id: "prod-niacinamide-serum",
     title: "Niacinamide + Zinc Pore Serum",
@@ -618,19 +626,18 @@ export const memberBenefits = [
 // footer
 export const siteFooterData = {
   brand: "GloryTone",
- instagram: "https://www.instagram.com/glorytoneg/",
+  instagram: "https://www.instagram.com/glorytoneg/",
   about: "Barrier-first skincare for everyday glow.",
-photos: [
-  { image: "insta1.jpg", link: "https://www.instagram.com/p/DcQ9AL2TICx/" },
-  { image: "insta2.jpg", link: "https://www.instagram.com/p/DgfWge9K8TD/" },
-  { image: "insta3.jpg", link: "https://www.instagram.com/p/Dd6iBKGDURm/" },
-  { image: "insta4.jpg", link: "https://www.instagram.com/p/DejkDQGDbLW/" }
-],
+  photos: [
+    { image: "insta1.jpg" },
+    { image: "insta2.jpg" },
+    { image: "insta3.jpg" },
+    { image: "insta4.webp" }
+  ],
   socials: ["x-twitter", "facebook-f", "instagram", "youtube"],
   columns: [
-   { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
-  { title: "Quick Links", links: ["FAQ", "Blog", "Privacy Policy", "Terms & Conditions"]},
-    
+    { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
+    { title: "Quick Links", links: ["FAQ", "Blog", "Privacy Policy", "Terms & Conditions"] }
   ],
   contact: {
     address: "Pune, Maharashtra, India",
@@ -639,7 +646,6 @@ photos: [
   },
   payments: ["visa.png", "mastercard.png", "rupay.png"]
 };
-
 // ratings
 export const reviewsMeta = {
   eyebrow: "TESTIMONIALS & REVIEWS",
@@ -957,6 +963,117 @@ export const termsAndConditionsData = {
 // GloryTone Blogs Data
 
 
+// export const BLOGS_DATA = {
+//   banner: {
+//     title: "News & Blogs",
+//     breadcrumb: "HOME > BLOGS",
+//     image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1600&q=80"
+//   },
+//   categories: [
+//     "All Posts",
+//     "Natural Ingredients",
+//     "Natural Glow",
+//     "Hydration & Protection"
+//   ],
+//   tags: [
+//     { label: "Vitamin E & C", category: "Natural Ingredients" },
+//     { label: "Anti-Tanning", category: "Natural Glow" },
+//     { label: "Brightening", category: "Natural Glow" },
+//     { label: "Summer Skincare", category: "Hydration & Protection" },
+//     { label: "Chemical-Free", category: "Natural Ingredients" }
+//   ],
+//   posts: [
+//     {
+//       id: "glow-safely-natural-ingredients",
+//       title: "Glow Safely with Glorytone Face Cream: The Power of Natural Ingredients Without Harmful Chemicals",
+//       category: "Natural Ingredients",
+//       date: "APRIL 04, 2025",
+//       shortDate: "Apr 04",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "This blog post will highlight how Glorytone Face Cream uses natural ingredients to deliver radiant, healthy skin while avoiding harmful chemicals that can damage the skin.",
+//       content: [
+//         "Many conventional skincare creams rely on harsh bleaching agents or heavy chemicals that promise quick results but can weaken your skin barrier over time.",
+//         "Glorytone Face Cream is formulated around gentle, natural ingredients—including Vitamin E and Vitamin C—to support healthy, luminous skin without harsh irritation.",
+//         "Consistent daily use helps keep your skin soft, balanced, and naturally radiant while respecting your skin's long-term health."
+//       ]
+//     },
+//     {
+//       id: "natural-glow-anti-tanning-brightening",
+//       title: "How to Achieve a Natural Glow with Glorytone Face Cream: Tips for Anti-Tanning and Brightening",
+//       category: "Natural Glow",
+//       date: "APRIL 29, 2025",
+//       shortDate: "Apr 29",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "This post will focus on achieving a radiant, natural glow using Glorytone Face Cream, emphasizing its anti-tanning and brightening properties.",
+//       content: [
+//         "Sun exposure, dullness, and uneven tone can make skin look tired. A steady skincare routine with targeted brightening care helps restore a fresh, natural glow.",
+//         "Glorytone Face Cream supports anti-tanning and brightening so your complexion looks clearer and more even day after day.",
+//         "Pair your daily application with clean cleansing and sun protection for the best visible results."
+//       ]
+//     },
+//     {
+//       id: "summer-skincare-hydration-protection",
+//       title: "Why Glorytone Face Cream is a Must-Have for Your Summer Skincare: Beat the Heat with Hydration and Protection",
+//       category: "Hydration & Protection",
+//       date: "MAY 04, 2025",
+//       shortDate: "May 04",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+//       content: [
+//         "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
+//         "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
+//         "Keep your summer routine simple, hydrating, and consistent so your skin stays comfortable and glowing all season."
+//       ]
+//     },
+//     {
+//       id: "vitamin-e-c-daily-radiance",
+//       title: "Vitamin E & C Daily Care: Nourishing Skin Against Pollution & Dullness",
+//       category: "Natural Ingredients",
+//       date: "MAY 12, 2025",
+//       shortDate: "May 12",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+//       content: [
+//         "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
+//         "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
+//       ]
+//     },
+//      {
+//       id: "summer-skincare-hydration-protection",
+//       title: "Why Glorytone Face Cream is a Must-Have for Your Summer Skincare: Beat the Heat with Hydration and Protection",
+//       category: "Hydration & Protection",
+//       date: "MAY 04, 2025",
+//       shortDate: "May 04",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+//       content: [
+//         "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
+//         "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
+//         "Keep your summer routine simple, hydrating, and consistent so your skin stays comfortable and glowing all season."
+//       ]
+//     },
+//     {
+//       id: "vitamin-e-c-daily-radiance",
+//       title: "Vitamin E & C Daily Care: Nourishing Skin Against Pollution & Dullness",
+//       category: "Natural Ingredients",
+//       date: "MAY 12, 2025",
+//       shortDate: "May 12",
+//       author: "GLORYTONE TEAM",
+//       image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
+//       excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+//       content: [
+//         "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
+//         "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
+//       ]
+//     }
+//   ]
+// };
+
 export const BLOGS_DATA = {
   banner: {
     title: "News & Blogs",
@@ -986,6 +1103,7 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
       excerpt: "This blog post will highlight how Glorytone Face Cream uses natural ingredients to deliver radiant, healthy skin while avoiding harmful chemicals that can damage the skin.",
+      description: "Discover how Glorytone Face Cream supports a healthy skin barrier and natural radiance using gentle, chemical-free ingredients like Vitamin E and Vitamin C without harsh bleaching agents.",
       content: [
         "Many conventional skincare creams rely on harsh bleaching agents or heavy chemicals that promise quick results but can weaken your skin barrier over time.",
         "Glorytone Face Cream is formulated around gentle, natural ingredients—including Vitamin E and Vitamin C—to support healthy, luminous skin without harsh irritation.",
@@ -1001,6 +1119,7 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80",
       excerpt: "This post will focus on achieving a radiant, natural glow using Glorytone Face Cream, emphasizing its anti-tanning and brightening properties.",
+      description: "Practical tips for tackling sun tan and dullness with Glorytone Face Cream, daily cleansing, and consistent sun protection for a brighter, more even complexion.",
       content: [
         "Sun exposure, dullness, and uneven tone can make skin look tired. A steady skincare routine with targeted brightening care helps restore a fresh, natural glow.",
         "Glorytone Face Cream supports anti-tanning and brightening so your complexion looks clearer and more even day after day.",
@@ -1016,6 +1135,7 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
       excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+      description: "Keep skin hydrated, calm, and protected against summer heat, humidity, and everyday UV stress with a simple, moisture-locking daily skincare routine.",
       content: [
         "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
         "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
@@ -1031,13 +1151,14 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
       excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+      description: "Learn how antioxidant-rich daily skincare habits help counter urban dust, pollution, and dullness while keeping skin soft and balanced morning and night.",
       content: [
         "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
         "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
       ]
     },
-     {
-      id: "summer-skincare-hydration-protection",
+    {
+      id: "summer-skincare-hydration-protection-2",
       title: "Why Glorytone Face Cream is a Must-Have for Your Summer Skincare: Beat the Heat with Hydration and Protection",
       category: "Hydration & Protection",
       date: "MAY 04, 2025",
@@ -1045,6 +1166,7 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80",
       excerpt: "This blog post will position Glorytone Face Cream as an essential summer skincare product, focusing on UV damage protection, deep hydration.",
+      description: "A closer look at maintaining lightweight hydration and comfort in warm weather without clogging pores or weighing down your daily skincare routine.",
       content: [
         "Warm weather, humidity, and UV stress can leave skin dehydrated or prone to tanning and discomfort.",
         "Glorytone Face Cream helps lock in essential moisture while supporting protection against everyday environmental and UV stress.",
@@ -1052,7 +1174,7 @@ export const BLOGS_DATA = {
       ]
     },
     {
-      id: "vitamin-e-c-daily-radiance",
+      id: "vitamin-e-c-daily-radiance-2",
       title: "Vitamin E & C Daily Care: Nourishing Skin Against Pollution & Dullness",
       category: "Natural Ingredients",
       date: "MAY 12, 2025",
@@ -1060,6 +1182,7 @@ export const BLOGS_DATA = {
       author: "GLORYTONE TEAM",
       image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80",
       excerpt: "Explore how nourishing ingredients and daily skincare habits help refresh dull skin and maintain a healthy, balanced look.",
+      description: "Simple daily care steps that help restore freshness to tired, pollution-exposed skin and support a smooth, healthy glow over time.",
       content: [
         "Urban dust and daily stress often leave skin looking lackluster. Gentle nourishment helps bring back a soft, healthy finish.",
         "Glorytone combines skin-loving nutrients to keep daily skincare effortless for both day and night routines."
@@ -1067,8 +1190,6 @@ export const BLOGS_DATA = {
     }
   ]
 };
-
-
 // contact
 export const contactPageData = {
   banner: "assets/img/About-background.jpg",
@@ -1194,5 +1315,89 @@ export const gloryBannerData = {
 
 
 
+export const extraProducts = [
+  {
+    id: "prod-shine-on-cream",
+    tagline: "Get Your Shine On",
+    title: "Face cream - skin serum",
+    subtitle: "Brightening | Anti-Tan | Glowing Skin | Vitamin C & E",
+    highlights: "Brightens from 1st use | 2x Instant Hydration | Fades Blemishes",
+    benefits: [
+      "Evens Skin Tone | Reduces Dark Spots | UV Damage Protection",
+      "Lightweight Formula – Absorbs Quickly Without Greasiness",
+      "Deep Hydration – 2X moisture boost for soft, supple skin"
+    ],
+    rating: 4.5,
+    reviewsCount: 2016,
+    type: "Face Cream - Skin Serum",
+    description: "Brightening, anti-tan face cream and skin serum with Vitamin C & E.",
+    tags: ["best-sellers"],
+    image: "assets/img/cream.jpg",
+    image2: "assets/img/cream2.jpg",
+    sizes: [
+      { label: "50 g", price: "₹ 449.00", mrp: "₹ 549.00", discount: "20% off" }
+    ],
+    details: {
+      skinTypes: ["All Skin Types"],
+      finish: "Lightweight, Non-greasy Glow",
+      keyIngredients: ["Vitamin C", "Vitamin E"]
+    }
+  },
+  
+   {
+    id: "prod-cloud-dew-wash",
+    tagline: "Get Your Shine On",
+    title: "Face cream - skin serum",
+    subtitle: "Brightening | Anti-Tan | Glowing Skin | Vitamin C & E",
+    highlights: "Brightens from 1st use | 2x Instant Hydration | Fades Blemishes",
+    benefits: [
+      "Evens Skin Tone | Reduces Dark Spots | UV Damage Protection",
+      "Lightweight Formula – Absorbs Quickly Without Greasiness",
+      "Deep Hydration – 2X moisture boost for soft, supple skin"
+    ],
+    rating: 4.5,
+    reviewsCount: 2016,
+    type: "Face Cream - Skin Serum",
+    description: "Brightening, anti-tan face cream and skin serum with Vitamin C & E.",
+    tags: ["best-sellers"],
+    image: "assets/img/cream.jpg",
+    image2: "assets/img/cream2.jpg",
+    sizes: [
+      { label: "50 g", price: "₹ 449.00", mrp: "₹ 549.00", discount: "20% off" }
+    ],
+    details: {
+      skinTypes: ["All Skin Types"],
+      finish: "Lightweight, Non-greasy Glow",
+      keyIngredients: ["Vitamin C", "Vitamin E"]
+    }
+  },
+
+  {
+    id: "prod-3-detail",
+    tagline: "Barrier Glow Edit",
+    title: "Product 3 Title",
+    subtitle: "Hydrating | Soothing | Daily Care",
+    highlights: "Fast absorbing | Non-sticky finish",
+    benefits: [
+      "Supports moisture barrier",
+      "Suitable for daily AM/PM routine"
+    ],
+    rating: 4.7,
+    reviewsCount: 512,
+    type: "Skin Care",
+    description: "Add your 3rd product description here.",
+    tags: ["luxury"],
+    image: "assets/img/prod-3-1.jpg",
+    image2: "assets/img/prod-3-2.jpg",
+    sizes: [
+      { label: "50 ml", price: "₹ 599.00", mrp: "₹ 699.00", discount: "14% off" }
+    ],
+    details: {
+      skinTypes: ["All Skin Types"],
+      finish: "Dewy Glow",
+      keyIngredients: ["Niacinamide", "Ceramides"]
+    }
+  }
+];
 
 
