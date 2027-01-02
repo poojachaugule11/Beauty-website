@@ -157,23 +157,7 @@ function renderSkinTypePicker() {
         ${skinTypeSelector.eyebrow ? `<p class="skin-picker-eyebrow">${skinTypeSelector.eyebrow}</p>` : ""}
         <h2 class="skin-picker-title">${skinTypeSelector.title}</h2>
         ${skinTypeSelector.subtext ? `<p class="skin-picker-subtext">${skinTypeSelector.subtext}</p>` : ""}
-        <div class="skin-type-buttons" role="tablist" aria-label="Select skin type">
-          ${skinTypeSelector.types
-            .map(
-              (t) => `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${t.id === activeId}"
-              data-skin-id="${t.id}"
-              class="skin-type-btn ${t.id === activeId ? "is-active" : ""}"
-            >
-              ${t.label}
-            </button>
-          `
-            )
-            .join("")}
-        </div>
+   
       </div>
       <div id="skinPicksContainer">
         ${renderPicksMarkup(getActiveType())}
@@ -298,7 +282,11 @@ function renderRemainingSections() {
 
     prodEl.addEventListener("click", (e) => {
       const media = e.target.closest(".pk-media");
-      if (media) { media.classList.toggle("is-flipped"); return; }
+     if (media) {
+  const id = media.closest(".pc-card").querySelector(".pk-cart").dataset.id;
+  window.location.href = `product-details.html?id=${id}`;
+  return;
+}
 
       const btn = e.target.closest(".pk-heart, .pk-cart");
       if (!btn) return;
@@ -318,6 +306,7 @@ function renderRemainingSections() {
         if (typeof window.syncCardButtons === "function") {
           window.syncCardButtons();
         }
+        setTimeout(() => { window.location.href = `product-details.html?id=${id}`; }, 100);
       }
     });
   }
@@ -573,32 +562,42 @@ function renderSiteFooter() {
     return footerLinkMap[key] || "#";
   };
 
-  const hiddenInColumns = new Set(["privacy policy", "terms & conditions", "terms and conditions"]);
-
   el.innerHTML = `
+    <style>
+      .ig-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+      .ig-box { width: 270px; height: 338px; overflow: hidden; background: #fff; }
+      .ig-box iframe.instagram-media {
+        width: 326px !important;
+        min-width: 326px !important;
+        max-width: none !important;
+        margin: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        transform-origin: top left;
+        transform: scale(0.828) translateY(-54px);
+      }
+    </style>
     <div class="ft-wrap">
-    <p class="ft-small">Follow us <a href="${d.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/img/instagram.png" alt="Instagram" class="ft-insta"></a></p>
+      <p class="ft-small">Follow us <a href="${d.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/img/instagram.png" alt="Instagram" class="ft-insta"></a></p>
       <h2 class="ft-title">Instagram</h2>
-      <div class="ft-gallery">
+      <div class="ig-grid">
         ${(d.photos || []).map((p) => `
-         <a href="${d.instagram}" target="_blank" rel="noopener" class="ft-photo" aria-label="Instagram">
-            <img src="assets/img/${p}" alt="${d.brand} product">
-            <i class="fa-brands fa-instagram"></i>
-          </a>`).join("")}
+          <div class="ig-box">
+            <blockquote class="instagram-media" data-instgrm-permalink="${p.link}" data-instgrm-version="14">
+              <a href="${p.link}" target="_blank" rel="noopener">View on Instagram</a>
+            </blockquote>
+          </div>`).join("")}
       </div>
-      <div class="ft-cols">
+      <div class="ft-cols" style="margin-top: 64px !important;">
         <div>
           <h3>${d.brand}</h3>
           <p>${d.about}</p>
-         <div class="ft-icons">${(d.socials || []).map((s) => `<a href="${s === "instagram" ? d.instagram : "#"}" aria-label="${s}" ${s === "instagram" ? 'target="_blank" rel="noopener"' : ""}>${icon(s)}</a>`).join("")}</div>
+          <div class="ft-icons">${(d.socials || []).map((s) => `<a href="${s === "instagram" ? d.instagram : "#"}" aria-label="${s}" ${s === "instagram" ? 'target="_blank" rel="noopener"' : ""}>${icon(s)}</a>`).join("")}</div>
         </div>
         ${(d.columns || []).map((c) => `
           <div>
             <h4>${c.title}</h4>
-            ${(c.links || [])
-             
-              .map((l) => `<a href="${getFooterHref(l)}">${l}</a>`)
-              .join("")}
+            ${(c.links || []).map((l) => `<a href="${getFooterHref(l)}">${l}</a>`).join("")}
           </div>`).join("")}
         <div>
           <h4>Contact</h4>
@@ -607,40 +606,17 @@ function renderSiteFooter() {
           <p><i class="fa-solid fa-phone"></i> ${d.contact?.phone || ""}</p>
         </div>
       </div>
-     <div class="ft-bottom">
-  <div class="ft-left">
-    <span>© ${new Date().getFullYear()} ${d.brand}</span>
-  </div>
-  <div class="ft-pay">${d.payments.map((p) => `<img src="assets/img/${p}" alt="${p.replace(".png", "")}">`).join("")}</div>
-</div>
+      <div class="ft-bottom">
+        <div class="ft-left">
+          <span>© ${new Date().getFullYear()} ${d.brand}</span>
+        </div>
+        <div class="ft-pay">${d.payments.map((p) => `<img src="assets/img/${p}" alt="${p.replace(".png", "")}">`).join("")}</div>
+      </div>
     </div>`;
 
-  if (!window.gsap) return;
-
-  const items = el.querySelectorAll(".ft-small, .ft-title, .ft-photo, .ft-cols > div, .ft-bottom");
-  gsap.set(items, { autoAlpha: 0, y: 30 });
-
-  const observer = new IntersectionObserver(async (entries) => {
-    const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
-    if (!visible.length) return;
-    visible.forEach((item) => observer.unobserve(item));
-
-    const imgs = visible.flatMap((item) => [...item.querySelectorAll("img")]);
-    await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
-
-    gsap.to(visible, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 6,
-      ease: "power2.out",
-      stagger: 0.3,
-      force3D: true
-    });
-  }, { threshold: 0.15 });
-
-  items.forEach((item) => observer.observe(item));
+  // Instagram script aadhich load zala asel tar posts process kara
+  window.instgrm?.Embeds.process();
 }
-
 function createStarSvg() {
   return `
     <svg class="star-icon" viewBox="0 0 20 20" aria-hidden="true">
@@ -1372,33 +1348,33 @@ if (document.readyState === "loading") {
 
 
 
-// videoTestimonialData top chya data.js import madhe add kara.
+
 
 function renderVideoTestimonials() {
-  const el = document.getElementById("videoTestimonials");
-  if (!el) return;
-
   const { title, reels } = videoTestimonialData;
+  const boxes = document.querySelectorAll("#videoTestimonials, #aboutVideoTestimonials");
 
-  el.innerHTML = `
-    <h2>${title}</h2>
-    <div class="vt-track">
-      ${reels.map((url) => `
-        <div class="vt-card">
-          <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
-            <a href="${url}" target="_blank" rel="noopener">View this video on Instagram</a>
-          </blockquote>
-        </div>`).join("")}
-    </div>
-    <div class="vt-nav">
-      <button type="button" data-dir="-1" aria-label="Previous videos">&#8249;</button>
-      <button type="button" data-dir="1" aria-label="Next videos">&#8250;</button>
-    </div>`;
+  boxes.forEach((el) => {
+    el.innerHTML = `
+      <h2>${title}</h2>
+      <div class="vt-track">
+        ${reels.map((url) => `
+          <div class="vt-card">
+            <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
+              <a href="${url}" target="_blank" rel="noopener">View this video on Instagram</a>
+            </blockquote>
+          </div>`).join("")}
+      </div>
+      <div class="vt-nav">
+        <button type="button" data-dir="-1">&#8249;</button>
+        <button type="button" data-dir="1">&#8250;</button>
+      </div>`;
 
-  const track = el.querySelector(".vt-track");
-  el.querySelectorAll(".vt-nav button").forEach((button) => {
-    button.addEventListener("click", () => {
-      track.scrollBy({ left: Number(button.dataset.dir) * 272, behavior: "smooth" });
+    const track = el.querySelector(".vt-track");
+    el.querySelectorAll(".vt-nav button").forEach((button) => {
+      button.addEventListener("click", () => {
+        track.scrollBy({ left: Number(button.dataset.dir) * 272, behavior: "smooth" });
+      });
     });
   });
 
@@ -1430,3 +1406,9 @@ function renderGloryBanner() {
 }
 
 renderGloryBanner();
+
+
+
+
+
+

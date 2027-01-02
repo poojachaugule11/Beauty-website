@@ -280,14 +280,14 @@ async function verifyOtp(code) {
 // Fix for double count: manage ONLY ONE badge per cart button
 function updateBadge(total) {
   document.querySelectorAll("#cartBtn, .cart-btn, .gt-cart-btn").forEach((btn) => {
-    // आधीपासून असलेले इतर count elements लपव (डबल count टाळण्यासाठी)
+  
     btn.querySelectorAll("span, small, em").forEach((el) => {
       if (!el.classList.contains("gt-cart-count")) {
         el.style.display = "none";
       }
     });
 
-    // एकाच button वर multiple .gt-cart-count असतील तर अतिरिक्त काढून टाक
+   
     btn.querySelectorAll(".gt-cart-count").forEach((b, idx) => {
       if (idx > 0) b.remove();
     });

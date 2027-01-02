@@ -1,4 +1,4 @@
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   if (!window.gsap) return;
 
   const CLEAR = "transform,opacity,visibility,transition";

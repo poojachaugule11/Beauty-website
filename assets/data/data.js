@@ -245,7 +245,8 @@ export const products = [
     title: "Cloud Dew Gel Face Wash",
     category: "face-wash",
     tags: ["trends", "new-arrivals", "best-sellers"],
-    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/cream.jpg",
+    image2:"assets/img/cream2.jpg",
     description: "A cushiony gel cleanser that rinses clean without tightness, leaving skin soft and refreshed.",
     details: {
       skinTypes: ["Normal", "Combination", "Oily"],
@@ -264,7 +265,8 @@ export const products = [
     title: "Silk Veil Serum Foundation",
     category: "foundation",
     tags: ["trends", "new-arrivals", "luxury", "best-sellers"],
-    image: "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/facewash-1.jpg",
+    image2:"assets/img/facewash-2.png",
     description: "Medium-buildable liquid foundation infused with squalane for a smooth, natural-skin finish.",
     details: {
       skinTypes: ["All Skin Types"],
@@ -283,7 +285,8 @@ export const products = [
     title: "Niacinamide + Zinc Pore Serum",
     category: "serums",
     tags: ["best-sellers"],
-    image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/lipstic.jpg",
+    image2:"assets/img/lipstic2.jpg",
     description: "Lightweight water-gel serum that helps balance excess oil and smooth uneven-looking texture.",
     details: {
       skinTypes: ["Oily", "Combination", "Blemish-Prone"],
@@ -302,7 +305,8 @@ export const products = [
     title: "Velvet Barrier Repair Cream",
     category: "moisturizers",
     tags: ["luxury", "best-sellers"],
-    image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/ponds1.jpg",
+    image2:"assets/img/ponds2.jpg",
     description: "Rich yet breathable cream packed with ceramides and shea butter to comfort dry, stressed skin.",
     details: {
       skinTypes: ["Dry", "Sensitive", "Normal"],
@@ -321,7 +325,8 @@ export const products = [
     title: "Velvet Petal Lip & Cheek Tint",
     category: "lip-cheek",
     tags: ["trends", "new-arrivals"],
-    image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/serum.jpg",
+    image2:"assets/img/serum2.jpg",
     description: "Whipped cream tint that gives cheeks a soft flush and lips a blurred, comfortable wash of color.",
     details: {
       skinTypes: ["All Skin Types"],
@@ -339,7 +344,8 @@ export const products = [
     title: "Invisible Dew SPF 50 Fluid",
     category: "sun-care",
     tags: ["trends", "best-sellers"],
-    image: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=800&q=80",
+    image: "assets/img/n.jpg",
+    image2:"assets/img/n2.jpg",
     description: "Featherlight fluid sunscreen that layers cleanly under foundation without pilling or white residue.",
     details: {
       skinTypes: ["All Skin Types"],
@@ -439,7 +445,7 @@ export const blogs = [
 
 export const skinTypeSelector = {
   eyebrow: "Personalized Routine",
-  title: "Choose Your skin type",
+  title: "For All Skin Types",
   subtext: "Click a skin type to see a tailored Face Wash, Serum, and Moisturizer lineup.",
   types: [
     {
@@ -614,7 +620,12 @@ export const siteFooterData = {
   brand: "GloryTone",
  instagram: "https://www.instagram.com/glorytoneg/",
   about: "Barrier-first skincare for everyday glow.",
-  photos: ["p1.jpg", "p2.jpg", "p3.jpg", "p4.jpg"],
+photos: [
+  { image: "insta1.jpg", link: "https://www.instagram.com/p/DcQ9AL2TICx/" },
+  { image: "insta2.jpg", link: "https://www.instagram.com/p/DgfWge9K8TD/" },
+  { image: "insta3.jpg", link: "https://www.instagram.com/p/Dd6iBKGDURm/" },
+  { image: "insta4.jpg", link: "https://www.instagram.com/p/DejkDQGDbLW/" }
+],
   socials: ["x-twitter", "facebook-f", "instagram", "youtube"],
   columns: [
    { title: "Company", links: ["About Us", "Our Mission", "Core Values"] },
@@ -944,7 +955,7 @@ export const termsAndConditionsData = {
 };
 
 // GloryTone Blogs Data
-// Replace placeholder `image` URLs with your official Glorytone image paths later.
+
 
 export const BLOGS_DATA = {
   banner: {
@@ -1177,3 +1188,11 @@ export const gloryBannerData = {
   buttonText: "Shop now",
   buttonLink: "#products"
 };
+
+
+
+
+
+
+
+
